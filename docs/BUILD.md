@@ -1,26 +1,29 @@
-# Build Notes (to be expanded)
+# Build Notes
 
-## Current known pieces from Tartarus-Portal
+## Upstream Tartarus-Portal (`my-releases`)
 
-Scripts that already exist in the upstream Tartarus-Portal tree:
+Key submodules (from `.gitmodules`):
+
+| Path | URL |
+|------|-----|
+| AndroidLibXrayLite | https://github.com/patterniha/AndroidLibXrayLite |
+| hev-socks5-tunnel | https://github.com/heiher/hev-socks5-tunnel |
+| aether | https://github.com/patterniha/Aether.git (branch main) |
+| V2rayNG/openvpn | https://codeberg.org/eduVPN/ics-openvpn.git |
+| V2rayNG/softether | https://github.com/hoang-rio/SoftEther-Android-Module.git |
+
+Known scripts in upstream root (names only; expand when tree is fully local):
 - `compile-aether.sh`
 - `compile-hevtun.sh`
 - `compile-psiphon.sh`
 - `compile-pt.sh`
 - `fetch-psiphon-servers.sh`
 
-Submodules / related:
-- `aether`
-- `hev-socks5-tunnel`
-- `AndroidLibXrayLite`
-- V2rayNG tree
+## How to bring upstream in (one command)
 
-## Target Android product flavors
-- Primary: `arm64-v8a`
-- Secondary: `armeabi-v7a`, `x86_64` (emulator)
+```bash
+git submodule add -b my-releases https://github.com/imanbarati/Tartarus-Portal.git android/tartarus-portal
+# or copy the tree if you prefer no submodule
+```
 
-## Windows
-TBD after Phase 5 decision (likely Python/PySide6 + native helpers, or a more modern stack).
-
-## Agent instruction
-When you first import Tartarus-Portal, immediately expand this file with the exact commands that produce a working debug APK.
+Primary product flavor: **arm64-v8a**.
