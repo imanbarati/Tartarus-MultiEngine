@@ -6,17 +6,14 @@ Unified multi-engine client that merges:
 - Engines from **UAC-SNI-Spoofer-Android** (Xray, Tor, UAC PoW, UAC Direct, Foxy)
 - Windows support (based on UAC-SNI-Spoofer-Windows + Tartarus features)
 
-> **Status:** Scaffold + detailed handoff only. Full engine integration is in progress.
+> **Status:** Scaffold + detailed handoff + ordered task list.  
+> Full engine integration is **not** finished. This repo exists so future work (human or AI) can continue cleanly.
 
-## Start here
+## Start here (for humans and AIs)
 
-Read **[HANDOFF.md](HANDOFF.md)** first. It contains:
-
-- Architecture recommendations
-- Engine matrix
-- Phased implementation plan
-- Licensing notes
-- Concrete next commands
+1. Read **[HANDOFF.md](HANDOFF.md)** — full context and architecture.
+2. Read **[AGENTS.md](AGENTS.md)** — how future agents should work.
+3. Follow **[docs/TASKS.md](docs/TASKS.md)** — ordered checklist. Always pick the highest unchecked item you can finish.
 
 ## Sources
 
@@ -28,8 +25,8 @@ Read **[HANDOFF.md](HANDOFF.md)** first. It contains:
 
 ## License
 
-See HANDOFF.md § licensing. Base Tartarus-Portal is GPL-3.0; several engines bring additional licenses (MPL, AGPL, Apache-2.0).
+See [docs/LICENSING.md](docs/LICENSING.md). Base is GPL-3.0; several engines bring additional licenses (MPL, AGPL, Apache-2.0). Do a full audit before any public binary release.
 
 ---
 
-*This repository was created as a clean handoff point so work can continue without losing context.*
+*Created as a clean handoff point so development can continue across sessions without losing context.*
