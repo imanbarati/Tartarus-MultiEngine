@@ -1,64 +1,53 @@
 # Ordered Tasks for Tartarus-MultiEngine
 
-Check items off as they are completed. Keep this file the single source of “what’s next”.
-
 ---
 
-## Phase 0 — Foundation (do first)
+## Phase 0 — Foundation
 
 - [x] Identify Tartarus-Portal branch and submodules (`my-releases`)
-- [x] Document submodules + compile script names in `docs/BUILD.md`
-- [ ] Clone / copy Tartarus-Portal into `android/` (submodule or tree)
-- [ ] Create top-level `THIRD_PARTY_NOTICES.md` skeleton
-- [ ] Confirm GPL-3.0 baseline and note AGPL risk from UAC Direct / Aether
-- [ ] Update ENGINE-MATRIX.md after import
+- [x] Document submodules + compile scripts
+- [x] Add engine interface stub (`engines/Engine.kt`)
+- [x] Copy / adapt `compile-aether.sh`
+- [ ] Add Tartarus-Portal as submodule under `android/tartarus-portal`
+- [ ] `THIRD_PARTY_NOTICES.md` skeleton
+- [ ] Update ENGINE-MATRIX after full import
 
-## Phase 1 — UAC PoW / Aether (highest value next)
+## Phase 1 — UAC PoW / Aether
 
-- [ ] Make aether compile cleanly for arm64-v8a
-- [ ] Port or re-implement Psiphon-over-WARP/MASQUE connect path
-- [ ] Add engine selector UI entry for “UAC PoW”
-- [ ] Country / Auto exit selection
-- [ ] Basic live status / route view
+- [ ] `git submodule add` aether
+- [ ] Run `scripts/compile-aether.sh` (needs NDK + Rust)
+- [ ] Package `libaether.so` for arm64-v8a
+- [ ] Implement `TunnelEngine` for `UAC_POW` (start/stop/status only)
+- [ ] Register + one UI picker entry
+- [ ] Psiphon-over path (reuse upstream compile-psiphon / fetch scripts)
 
 ## Phase 2 — UAC Direct
 
-- [ ] Extract Direct core + JNI + NOTICE/LICENSE from UAC-SNI-Spoofer-Android
-- [ ] Wire as selectable engine
-- [ ] Support VPN Gate / RiseupVPN / Psiphon exits where feasible
+- [ ] Extract Direct core + NOTICE from UAC-SNI-Spoofer-Android
+- [ ] `TunnelEngine` for `UAC_DIRECT`
 
-## Phase 3 — Tor + WebTunnel
+## Phase 3 — Tor
 
-- [ ] Bundle Tor + WebTunnel
-- [ ] Process management + bridge list path
-- [ ] Engine selector entry
+- [ ] Tor + WebTunnel binary + `TunnelEngine`
 
-## Phase 4 — Foxy (PR #26) — Experimental
+## Phase 4 — Foxy (experimental)
 
-- [ ] Port Fxa / Guardian / H2 session pieces (or equivalent)
-- [ ] Mark experimental + Mozilla ToS note
+- [ ] PR #26 pieces behind a flag
 
 ## Phase 5 — Windows
 
-- [ ] Decide base (UAC-SNI-Spoofer-Windows fork vs thin wrapper)
-- [ ] Premium list + FreeGate awareness
-- [ ] Xray + UAC PoW parity where possible
+- [ ] Base decision + Xray/PoW parity
 
 ## Phase 6 — Polish
 
-- [ ] Unified diagnostics
-- [ ] Optional WASM shared module spike (see docs/WASM-RUNTIMES.md)
-- [ ] CI + license audit
+- [ ] Diagnostics, CI, license audit, optional WASM spike
 
 ---
 
 ## Session notes
 
-### 2026-12-12 — Initial handoff
-- Created repo + HANDOFF + TASKS + AGENTS.
-
-### 2026-12-12 — Ponytail session
-- Installed ponytail skill.
-- Documented real Tartarus-Portal submodules and scripts (Phase 0 partial).
-- Added minimal `engines/` layout note. No full tree import yet (network/time).
-- Next: actually place Tartarus-Portal under `android/` and wire a do-nothing engine selector stub.
+### 2026-12-12 port session
+- Added minimal `TunnelEngine` / `EngineRegistry` contract.
+- Ported aether build script into `scripts/compile-aether.sh`.
+- Wrote per-engine READMEs for uac-pow (next), xray, freegate.
+- Full app tree still lives upstream; next human/agent should submodule Tartarus-Portal then implement only `UAC_POW.start/stop/status`.
