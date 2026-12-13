@@ -14,8 +14,7 @@ def replace_once(path: Path, anchor: str, replacement: str, marker: str) -> None
         raise SystemExit(
             f"FreeGate overlay expected one patch point in {path}, found {count}: {anchor[:100]!r}"
         )
-    text = text.replace(anchor, replacement, 1)
-    path.write_text(text, encoding="utf-8", newline="\n")
+    path.write_text(text.replace(anchor, replacement, 1), encoding="utf-8", newline="\n")
 
 
 def copy_file(source: Path, destination: Path) -> None:
@@ -23,6 +22,103 @@ def copy_file(source: Path, destination: Path) -> None:
         raise SystemExit(f"FreeGate overlay source is missing: {source}")
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(source, destination)
+
+
+def write_build_script(client: Path) -> None:
+    content = r'''[CmdletBinding()]
+param(
+    [string]$DistRoot = (Join-Path $PSScriptRoot 'dist'),
+    [string]$WorkRoot = (Join-Path $PSScriptRoot 'build'),
+    [switch]$UsePreparedEngines
+)
+
+$ErrorActionPreference = 'Stop'
+Set-Location $PSScriptRoot
+
+# Resolve defaults explicitly. A blank argument must never collapse the
+# following PyInstaller --distpath argument in PowerShell's native binder.
+if ([string]::IsNullOrWhiteSpace($DistRoot)) {
+    $DistRoot = Join-Path $PSScriptRoot 'dist'
+}
+if ([string]::IsNullOrWhiteSpace($WorkRoot)) {
+    $WorkRoot = Join-Path $PSScriptRoot 'build'
+}
+$DistRoot = [IO.Path]::GetFullPath($DistRoot)
+$WorkRoot = [IO.Path]::GetFullPath($WorkRoot)
+[IO.Directory]::CreateDirectory($DistRoot) | Out-Null
+[IO.Directory]::CreateDirectory($WorkRoot) | Out-Null
+$distDir = Join-Path $DistRoot 'UAC-Spoofer-Desktop'
+
+Write-Host "Installing Python requirements..."
+python -m pip install -r .\requirements.txt 'Pillow>=10,<13'
+if ($LASTEXITCODE -ne 0) {
+    throw "pip failed with exit code $LASTEXITCODE"
+}
+
+if (-not $UsePreparedEngines) {
+    Write-Host "Preparing network engines..."
+    & .\install-engine.ps1
+    if ($LASTEXITCODE -ne 0) { throw "Engine preparation failed with exit code $LASTEXITCODE" }
+}
+
+Write-Host "Preparing and verifying Tor Expert Bundle..."
+python -c "from uac_desktop.tor.binaries import main; raise SystemExit(main())" --bundled
+if ($LASTEXITCODE -ne 0) {
+    throw 'Tor Expert Bundle preparation failed.'
+}
+
+Write-Host "Preparing checksum-pinned Mihomo VPN Gate runtime..."
+& .\tools\install-vpngate.ps1
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath .\bin\mihomo.exe)) {
+    throw 'VPN Gate / Mihomo runtime preparation failed.'
+}
+
+Write-Host "Building application..."
+$pyInstallerArgs = @(
+    '-m', 'PyInstaller',
+    '--noconfirm',
+    '--clean',
+    '--distpath', $DistRoot,
+    '--workpath', $WorkRoot,
+    '.\UAC-Spoofer-Desktop.spec'
+)
+if ([string]::IsNullOrWhiteSpace($pyInstallerArgs[5])) {
+    throw 'PyInstaller output directory is blank; refusing to run an invalid build.'
+}
+& python @pyInstallerArgs
+if ($LASTEXITCODE -ne 0) {
+    throw "PyInstaller failed with exit code $LASTEXITCODE"
+}
+
+$exe = Join-Path $distDir 'UAC-Spoofer-Desktop.exe'
+if (-not (Test-Path -LiteralPath $exe)) {
+    throw "Build finished without producing $exe"
+}
+
+Write-Host "Building the standalone update worker..."
+$workerArgs = @(
+    '-m', 'PyInstaller',
+    '--noconfirm',
+    '--clean',
+    '--onefile',
+    '--windowed',
+    '--noupx',
+    '--name', 'UAC-Update',
+    '--paths', $PSScriptRoot,
+    '--distpath', $distDir,
+    '--workpath', $WorkRoot,
+    '--specpath', $WorkRoot,
+    (Join-Path $PSScriptRoot 'tools\update_worker.py')
+)
+& python @workerArgs
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $distDir 'UAC-Update.exe'))) {
+    throw 'The update worker build failed.'
+}
+
+Write-Host ""
+Write-Host "Build ready: $exe"
+'''
+    (client / "build.ps1").write_text(content, encoding="utf-8", newline="\n")
 
 
 def main() -> None:
@@ -72,17 +168,17 @@ def main() -> None:
     replace_once(
         ui,
         "            button.clicked.connect(lambda _, i=index: self.show_page(i))\n",
-        "            if icon_name == \\"freegate\\":\n"
-        "                button.clicked.connect(lambda _checked=False, i=self.FREEGATE_PAGE: self.show_page(i))\n"
+        "            if icon_name == 'freegate':\n"
+        "                button.clicked.connect(lambda _checked=False: self.show_page(self.FREEGATE_PAGE))\n"
         "            else:\n"
         "                button.clicked.connect(lambda _checked=False, i=index: self.show_page(i))\n",
-        "i=self.FREEGATE_PAGE: self.show_page(i)",
+        "self.FREEGATE_PAGE))",
     )
     replace_once(
         ui,
         "        ordered_nav = (*self.nav[:4], self.nav[self.SNI_SCANNER_PAGE], *self.nav[4:7], self.nav[self.GLOBAL_SETTINGS_PAGE],\n",
-        "        ordered_nav = (*self.nav[:4], self.nav[self.SNI_SCANNER_PAGE], *self.nav[4:7], self.nav[16], self.nav[self.GLOBAL_SETTINGS_PAGE],\n",
-        "self.nav[16], self.nav[self.GLOBAL_SETTINGS_PAGE]",
+        "        ordered_nav = (*self.nav[:4], self.nav[self.SNI_SCANNER_PAGE], *self.nav[4:7], self.nav[-1], self.nav[self.GLOBAL_SETTINGS_PAGE],\n",
+        "self.nav[-1], self.nav[self.GLOBAL_SETTINGS_PAGE]",
     )
     replace_once(
         ui,
@@ -119,25 +215,30 @@ def main() -> None:
         '        if icon in ("home", "activity", "headphones", "shield", "settings"):\n',
         '        if icon == "freegate":\n'
         '            return True\n'
+        '        if getattr(self, "freegate_active", False):\n'
+        '            return icon in ("home", "activity", "freegate")\n'
         '        if icon in ("home", "activity", "headphones", "shield", "settings"):\n',
-        'if icon == "freegate":',
+        'if getattr(self, "freegate_active", False):',
     )
     replace_once(
         ui,
         "            active = index == page_index and not button.isHidden()\n",
-        "            active = (index == page_index or (index == 16 and page_index == self.FREEGATE_PAGE)) and not button.isHidden()\n",
+        "            active = (index == page_index or (button.property('iconName') == 'freegate' and page_index == self.FREEGATE_PAGE)) and not button.isHidden()\n",
         "page_index == self.FREEGATE_PAGE",
     )
     replace_once(
         ui,
         "    def shutdown(self):\n        if self._closing:\n            return\n        self._closing = True\n",
-        "    def shutdown(self):\n        if self._closing:\n            return\n        self._closing = True\n"
-        "        freegate = getattr(self, \\"freegate_page\\", None)\n"
+        "    def shutdown(self):\n"
+        "        if self._closing:\n"
+        "            return\n"
+        "        self._closing = True\n"
+        "        freegate = getattr(self, 'freegate_page', None)\n"
         "        if freegate is not None:\n"
         "            try:\n"
         "                freegate.shutdown()\n"
         "            except Exception as exc:\n"
-        "                self._pending_file_log_lines.append(f\\"FreeGate shutdown recovery pending: {exc}\\")\n",
+        "                self._pending_file_log_lines.append('FreeGate shutdown recovery pending: ' + str(exc))\n",
         "freegate.shutdown()",
     )
 
@@ -149,22 +250,6 @@ def main() -> None:
         "    ('bin/mihomo.exe', 'bin'),\n"
         "    ('bin/mihomo-LICENSE', 'licenses/mihomo'),\n",
         "('bin/mihomo.exe', 'bin')",
-    )
-
-    build = client / "build.ps1"
-    replace_once(
-        build,
-        "if (-not $UsePreparedEngines) {\n"
-        "    Write-Host \\"Preparing network engines...\\"\n"
-        "    & .\\\\install-engine.ps1\n"
-        "}\n",
-        "if (-not $UsePreparedEngines) {\n"
-        "    Write-Host \\"Preparing network engines...\\"\n"
-        "    & .\\\\install-engine.ps1\n"
-        "}\n"
-        "& .\\\\tools\\\\install-vpngate.ps1\n"
-        "if ($LASTEXITCODE -ne 0) { throw 'VPN Gate runtime preparation failed.' }\n",
-        "tools\\\\install-vpngate.ps1",
     )
 
     packager = client / "tools" / "prepare_github_release.py"
@@ -184,8 +269,9 @@ def main() -> None:
         'Mihomo-GPL-3.0.txt',
     )
 
+    write_build_script(client)
     print("Windows FreeGate overlay applied.")
-    print("Bundled engine: VPN Gate volunteer feed + Mihomo/OpenVPN (not native SoftEther).")
+    print("Included VPN Gate volunteer feed + Mihomo/OpenVPN; SoftEther remains a separate native-client task.")
 
 
 if __name__ == "__main__":
