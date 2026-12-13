@@ -2,7 +2,7 @@
 
 A unified multi-engine client project combining the Tartarus-Portal feature set with engines from UAC-SNI-Spoofer-Android and a Windows desktop client.
 
-> **Current status:** Android integration remains in progress. A reproducible Windows x64 build/packaging path is being added from the pinned UAC Windows desktop implementation. This does not yet mean the Tartarus Premium catalogue or FreeGate/SoftEther UI has been ported to Windows.
+> **Current status:** the Windows FreeGate page and VPN Gate OpenVPN/Mihomo backend are being integrated from the pinned Auto Sub feed. This is a working-source integration, not yet a verified Windows release. Native SoftEther on Windows and the Tartarus Premium catalogue remain outstanding. Android's native SoftEther engine already exists in Tartarus-Portal; the live VPN Gate feed integration is being added there separately.
 
 ## Project components
 
@@ -10,7 +10,7 @@ A unified multi-engine client project combining the Tartarus-Portal feature set 
 - **Android engine donor:** [UAC-SNI-Spoofer-Android](https://github.com/Floxu1/UAC-SNI-Spoofer-Android).
 - **Windows client:** [UAC-SNI-Spoofer-Windows](https://github.com/Floxu1/UAC-SNI-Spoofer-Windows), pinned under `windows/client`.
 
-The pinned Windows code currently includes the Xray/Patterniha path, UAC PoW (Aether/WARP + Psiphon), UAC Direct and Tor code paths, together with a Windows x64 packaging toolchain. Tartarus-specific Premium servers and FreeGate/SoftEther remain planned Windows integrations; Foxy is not included in the Windows build.
+The pinned Windows code includes Xray/Patterniha, UAC PoW (Aether/WARP + Psiphon), UAC Direct and Tor. The Tartarus Windows overlay adds the VPN Gate Auto Sub generator, a checksum-pinned Mihomo runtime and a dedicated FreeGate page using the OpenVPN/Mihomo backend. It does not claim to implement the native SoftEther VPN Client on Windows. The Premium catalogue and Foxy remain outstanding.
 
 ## Start here (for humans and AIs)
 
@@ -28,7 +28,7 @@ git submodule update --init --recursive
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-windows.ps1
 ```
 
-The Windows GitHub Actions workflow builds and tests portable, MSI and setup packages on pull requests and pushes to `main`. A tag matching the Windows client version (currently `v1.1.4`) publishes the packages as a GitHub Release in this repository. See [docs/BUILD.md](docs/BUILD.md).
+The Windows GitHub Actions workflow builds and tests portable, MSI and setup packages on pull requests and pushes to `main`. The current failure was traced to an empty PyInstaller `--distpath`; the new wrapper passes explicit paths and runs FreeGate regression tests before packaging. The corrected build still needs a successful Windows Actions run. A tag matching the Windows client version (currently `v1.1.4`) publishes the packages as a GitHub Release in this repository. See [docs/BUILD.md](docs/BUILD.md).
 
 ## Licensing
 
