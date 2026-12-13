@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from PySide6.QtCore import QThread, Signal, Qt
+from PySide6.QtCore import QThread, Signal, Qt, QUrl
+from PySide6.QtGui import QDesktopServices
 import time
 
 from PySide6.QtWidgets import (
@@ -16,6 +17,7 @@ from PySide6.QtWidgets import (
 )
 
 from .controller import FreeGateController
+from .softether import SOFTETHER_GUIDE_URL, SoftEtherError, WindowsSoftEtherController
 
 
 class _FreeGateWorker(QThread):
@@ -45,15 +47,21 @@ class FreeGatePage(QWidget):
             main_window.engine.system_proxy,
             lambda message: self.log_line.emit(str(message)),
         )
+        self.softether = WindowsSoftEtherController(
+            lambda message: self.log_line.emit(str(message)),
+        )
         self.active = False
+        self._active_backend: str | None = None
         self._busy = False
         self._worker: _FreeGateWorker | None = None
         self._build()
         self.log_line.connect(self._append_log)
         self.refresh_button.clicked.connect(self.refresh)
+        self.install_softether_button.clicked.connect(self.open_softether_guide)
         self.connect_button.clicked.connect(self.connect)
         self.disconnect_button.clicked.connect(self.disconnect)
         self.country_combo.currentIndexChanged.connect(self._country_changed)
+        self.backend_combo.currentIndexChanged.connect(self._backend_changed)
         self._set_state("idle", "Refresh to fetch the latest public VPN Gate volunteer pool.")
         self._update_controls()
 
@@ -68,8 +76,8 @@ class FreeGatePage(QWidget):
         header = self.main_window._page_header(
             "فری‌گیت / VPN Gate",
             "FreeGate / VPN Gate",
-            "سرورهای داوطلب عمومی، رتبه‌بندی خودکار و اتصال OpenVPN",
-            "Public volunteer servers, automatic ranking and OpenVPN connection",
+            "سرورهای داوطلب VPN Gate با SoftEther بومی و OpenVPN جایگزین",
+            "VPN Gate volunteers with native SoftEther and OpenVPN fallback",
         )
         outer.addWidget(header)
 
@@ -78,6 +86,13 @@ class FreeGatePage(QWidget):
         row = QHBoxLayout(card)
         row.setContentsMargins(16, 12, 16, 12)
         row.setSpacing(10)
+
+        backend_label = self.main_window._bind_text(QLabel(), "موتور", "Engine")
+        self.backend_combo = QComboBox()
+        self.backend_combo.addItem("SoftEther (native · full tunnel)", "softether")
+        self.backend_combo.addItem("OpenVPN / Mihomo (proxy only)", "openvpn")
+        row.addWidget(backend_label)
+        row.addWidget(self.backend_combo)
 
         country_label = self.main_window._bind_text(QLabel(), "کشورها", "Countries")
         self.country_combo = QComboBox()
@@ -93,6 +108,9 @@ class FreeGatePage(QWidget):
         row.addWidget(country_label)
         row.addWidget(self.country_combo, 1)
 
+        self.install_softether_button = self.main_window._action_button(
+            "راهنمای نصب SoftEther", "Install SoftEther", "external-link", "secondaryAction"
+        )
         self.refresh_button = self.main_window._action_button(
             "به‌روزرسانی سرورها", "Refresh servers", "refresh", "secondaryAction"
         )
@@ -102,6 +120,7 @@ class FreeGatePage(QWidget):
         self.disconnect_button = self.main_window._action_button(
             "قطع اتصال", "Disconnect", "square", "secondaryAction"
         )
+        row.addWidget(self.install_softether_button)
         row.addWidget(self.refresh_button)
         row.addWidget(self.connect_button)
         row.addWidget(self.disconnect_button)
@@ -129,8 +148,8 @@ class FreeGatePage(QWidget):
 
         note = self.main_window._bind_text(
             QLabel(),
-            "اتصال ویندوز از Mihomo و OpenVPN استفاده می‌کند. این موتور با SoftEther بومی اندروید متفاوت است؛ فقط پس از تأیید ترافیک واقعی، پراکسی ویندوز فعال می‌شود.",
-            "Windows uses Mihomo and OpenVPN for this engine. It is separate from Android's native SoftEther client; the Windows proxy is enabled only after a real traffic check.",
+            "SoftEther بومی با کلاینت رسمی ویندوز، آداپتور مجازی و تونل کامل کار می‌کند. گزینه OpenVPN/Mihomo فقط پراکسی برنامه‌های سازگار با پراکسی ویندوز است.",
+            "Native SoftEther uses the official Windows client, a virtual adapter and a full tunnel. OpenVPN/Mihomo is a proxy-only fallback for apps that honor the Windows proxy.",
         )
         note.setObjectName("freegateNote")
         note.setWordWrap(True)
@@ -139,6 +158,13 @@ class FreeGatePage(QWidget):
     def _country_changed(self, _index: int) -> None:
         if not self.active:
             self._update_controls()
+
+    def _backend_changed(self, _index: int) -> None:
+        if not self.active:
+            self._update_controls()
+
+    def open_softether_guide(self) -> None:
+        QDesktopServices.openUrl(QUrl(SOFTETHER_GUIDE_URL))
 
     def _selected_countries(self) -> str:
         value = self.country_combo.currentData()
@@ -195,11 +221,13 @@ class FreeGatePage(QWidget):
                 item = QTableWidgetItem(str(server.get(key, "")))
                 item.setFlags(item.flags() & ~Qt.ItemIsEditable)
                 self.table.setItem(row, col, item)
+        if servers:
+            self.table.selectRow(0)
         self._set_state(
             "idle",
             f"{pool.get('total', len(servers))} nodes ready across "
             f"{summary.get('country', self._selected_countries())}. "
-            "Auto-switch selects a healthy node.",
+            "SoftEther tries the selected server first, then the best remaining candidates.",
         )
         warnings = result.get("warnings", "")
         if warnings:
@@ -231,16 +259,29 @@ class FreeGatePage(QWidget):
             if not tor.coordinator.wait(18):
                 raise RuntimeError("Tor did not release its tunnel before FreeGate startup.")
 
+        if not self.controller.last_servers:
+            raise RuntimeError("Refresh the VPN Gate server list first.")
+        if self._active_backend == "softether":
+            candidates = list(self.controller.last_servers)
+            selected_row = self.table.currentRow()
+            if 0 <= selected_row < len(candidates):
+                preferred = candidates.pop(selected_row)
+                candidates.insert(0, preferred)
+            return self.softether.connect_from_pool(candidates)
         return self.controller.connect()
 
     def connect(self):
         if self.active:
             return
+        if not self.controller.last_servers:
+            self._set_state("error", "Refresh the VPN Gate server list before connecting.")
+            return
+        self._active_backend = str(self.backend_combo.currentData() or "softether")
         self._run(
             self._stop_existing_engines_and_connect,
             self._connected,
             "connecting",
-            "Stopping other engines, then verifying a VPN Gate route",
+            "Stopping other engines, then starting native SoftEther or the OpenVPN fallback",
         )
 
     def _connected(self, result):
@@ -251,14 +292,24 @@ class FreeGatePage(QWidget):
         self.main_window._sync_engine_nav()
         self._set_state(
             "connected",
-            f"Windows proxy is routed through 127.0.0.1:{result.get('port', 7890)}.",
+            (
+                f"Native SoftEther full tunnel connected to {result.get('server')} "
+                f"({result.get('host')}:443); exit IP {result.get('exit_ip')}."
+                if result.get("backend") == "softether"
+                else f"OpenVPN/Mihomo proxy is routed through 127.0.0.1:{result.get('port', 7890)}."
+            ),
         )
 
     def disconnect(self):
-        if not self.active and not self.controller.active:
+        if not self.active and not self.controller.active and not self.softether.connected:
             return
+        disconnect = (
+            self.softether.disconnect
+            if self._active_backend == "softether"
+            else self.controller.disconnect
+        )
         self._run(
-            self.controller.disconnect,
+            disconnect,
             self._disconnected,
             "disconnecting",
             "Restoring the previous Windows proxy",
@@ -270,13 +321,23 @@ class FreeGatePage(QWidget):
         self.main_window.engine_switch.setEnabled(True)
         self.main_window.connect_button.setEnabled(True)
         self.main_window._sync_engine_nav()
-        self._set_state("idle", "Disconnected. Your previous Windows proxy settings were restored.")
+        backend = self._active_backend
+        self._active_backend = None
+        self.backend_combo.setEnabled(True)
+        self._set_state(
+            "idle",
+            "Native SoftEther tunnel disconnected; Windows routing has been released."
+            if backend == "softether"
+            else "OpenVPN disconnected. Your previous Windows proxy settings were restored.",
+        )
 
     def _failed(self, message: str):
         self._set_state("error", message)
         self._append_log(message)
-        if not self.controller.active:
+        if not self.controller.active and not self.softether.connected:
             self.active = False
+            self._active_backend = None
+            self.backend_combo.setEnabled(True)
             self.main_window.freegate_active = False
             self.main_window.engine_switch.setEnabled(True)
             self.main_window.connect_button.setEnabled(True)
@@ -290,6 +351,8 @@ class FreeGatePage(QWidget):
     def _update_controls(self):
         self.refresh_button.setEnabled(not self._busy and not self.active)
         self.country_combo.setEnabled(not self._busy and not self.active)
+        self.backend_combo.setEnabled(not self._busy and not self.active)
+        self.install_softether_button.setEnabled(not self._busy and not self.active)
         self.connect_button.setEnabled(not self._busy and not self.active)
         self.disconnect_button.setEnabled(not self._busy and self.active)
 
@@ -298,8 +361,10 @@ class FreeGatePage(QWidget):
         if worker is not None and worker.isRunning():
             worker.wait(60000)
         try:
+            self.softether.shutdown()
             self.controller.shutdown()
         finally:
+            self._active_backend = None
             self.active = False
             self.main_window.freegate_active = False
             if hasattr(self.main_window, "engine_switch"):
