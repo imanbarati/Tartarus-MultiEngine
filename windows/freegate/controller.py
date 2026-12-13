@@ -87,6 +87,8 @@ class FreeGateController:
             try:
                 with contextlib.redirect_stdout(captured_out), contextlib.redirect_stderr(captured_err):
                     result = int(build_clash.main())
+            except SystemExit as exc:
+                result = int(exc.code or 1)
             finally:
                 sys.argv = old_argv
             if result != 0 or not self.config_path.is_file():
