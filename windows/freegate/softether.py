@@ -4,6 +4,7 @@ import ipaddress
 import os
 import re
 import subprocess
+import threading
 import time
 from pathlib import Path
 from typing import Callable, Iterable
@@ -45,6 +46,7 @@ class WindowsSoftEtherController:
         self.connected = False
         self.current_server = ""
         self.current_host = ""
+        self._cancel = threading.Event()
 
     @staticmethod
     def validate_host(host: str) -> str:
@@ -263,10 +265,13 @@ class WindowsSoftEtherController:
             session.close()
         return None
 
-    def _wait_connected(self, timeout: float = 28.0) -> str:
+    def _wait_connected(self, timeout: float = 22.0) -> str:
         deadline = time.monotonic() + timeout
         last_output = ""
         while time.monotonic() < deadline:
+            if self._cancel.is_set():
+                self._run("AccountDisconnect", SOFTETHER_ACCOUNT, check=False)
+                raise SoftEtherError("SoftEther connection was cancelled.")
             result, output = self._run(
                 "AccountStatusGet",
                 SOFTETHER_ACCOUNT,
@@ -292,11 +297,14 @@ class WindowsSoftEtherController:
         candidates = list(servers)[: max(1, min(int(limit), 10))]
         if not candidates:
             raise SoftEtherError("Refresh the VPN Gate list before connecting.")
+        self._cancel.clear()
         self._ensure_service()
         self._ensure_adapter()
         before_ip = self._get_exit_ip()
         failures = []
         for server in candidates:
+            if self._cancel.is_set():
+                raise SoftEtherError("SoftEther connection was cancelled.")
             host = self.validate_host(server.get("server", ""))
             name = str(server.get("name", host))[:80]
             try:
@@ -304,6 +312,9 @@ class WindowsSoftEtherController:
                 self._prepare_account(host)
                 self._run("AccountConnect", SOFTETHER_ACCOUNT, timeout=15)
                 self._wait_connected()
+                if self._cancel.is_set():
+                    self._run("AccountDisconnect", SOFTETHER_ACCOUNT, check=False)
+                    raise SoftEtherError("SoftEther connection was cancelled.")
                 after_ip = self._get_exit_ip()
                 if not after_ip:
                     raise SoftEtherError("SoftEther reports Connected, but the external traffic check failed.")
@@ -324,10 +335,17 @@ class WindowsSoftEtherController:
                 failures.append(f"{name}: {exc}")
                 self.log(f"SoftEther candidate failed: {name}: {exc}")
                 self._run("AccountDisconnect", SOFTETHER_ACCOUNT, check=False)
+                if self._cancel.is_set():
+                    raise SoftEtherError("SoftEther connection was cancelled.") from exc
         joined = " | ".join(failures[-5:])
         raise SoftEtherError("No tested VPN Gate SoftEther server connected. " + joined[-1500:])
 
+    def cancel_connect(self) -> None:
+        """Signal a pending server attempt to stop at the next safe poll."""
+        self._cancel.set()
+
     def disconnect(self) -> None:
+        self._cancel.set()
         if not self.connected:
             # There may still be a pending attempt after a failed handshake.
             self._run("AccountDisconnect", SOFTETHER_ACCOUNT, check=False)
@@ -341,6 +359,7 @@ class WindowsSoftEtherController:
         self.log("Native SoftEther VPN Gate tunnel disconnected.")
 
     def shutdown(self) -> None:
+        self.cancel_connect()
         try:
             self.disconnect()
         except SoftEtherError as exc:
