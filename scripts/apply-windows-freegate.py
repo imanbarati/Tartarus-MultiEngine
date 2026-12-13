@@ -55,6 +55,12 @@ if ($LASTEXITCODE -ne 0) {
     throw "pip failed with exit code $LASTEXITCODE"
 }
 
+Write-Host "Running VPN Gate integration regression tests..."
+python -m unittest uac_desktop.vpngate.test_controller
+if ($LASTEXITCODE -ne 0) {
+    throw "VPN Gate controller tests failed with exit code $LASTEXITCODE"
+}
+
 if (-not $UsePreparedEngines) {
     Write-Host "Preparing network engines..."
     & .\install-engine.ps1
@@ -138,7 +144,7 @@ def main() -> None:
 
     package = client / "uac_desktop" / "vpngate"
     package.mkdir(parents=True, exist_ok=True)
-    for name in ("__init__.py", "controller.py", "ui.py"):
+    for name in ("__init__.py", "controller.py", "ui.py", "test_controller.py"):
         copy_file(overlay / name, package / name)
     copy_file(upstream / "scripts" / "build_clash.py", package / "build_clash.py")
     copy_file(upstream / "LICENSE", package / "LICENSE.vpngate-auto-sub")
