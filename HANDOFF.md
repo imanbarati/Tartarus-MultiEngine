@@ -204,3 +204,16 @@ Then open `docs/ENGINE-MATRIX.md` (to be written) and begin Phase 0 / Phase 1.
 This HANDOFF.md exists so the next person (or the next Grok session) can continue without losing context.
 
 **Good luck. Keep the free internet open.**
+
+
+---
+
+## 9. Windows port status — 2026-12-13
+
+- Added `windows/client` as a Git submodule pinned to `Floxu1/UAC-SNI-Spoofer-Windows@c0a4bd92ccc302f18914a53f304f9fbd17581f57`.
+- The pinned Windows source reports app version `1.1.4` and contains Xray, UAC PoW (Aether/WARP + Psiphon), UAC Direct and Tor code/build paths.
+- Added `scripts/build-windows.ps1`. It validates the exact source pin and redirects the app updater URL to this Tartarus repository before invoking the upstream release packager.
+- Added `.github/workflows/windows-build.yml` for Windows 2025 x64 build, package tests, workflow artifacts and tag-triggered GitHub Releases. Release tag must match the pinned app version (currently `v1.1.4`).
+- Current output includes portable ZIP, MSI, setup EXE, source ZIP, release manifest and SHA-256 sums. Packages are unsigned.
+- **Not yet verified:** no Windows CI result or Windows 10/11 live tunnel smoke test has run in this repo. Do not call it release-ready until those pass.
+- **Remaining integration:** Tartarus Premium server catalogue and FreeGate/SoftEther UI/engine, Foxy, and full Tartarus branding. The current Windows client retains upstream UAC naming and appearance.
