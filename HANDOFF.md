@@ -237,3 +237,15 @@ This HANDOFF.md exists so the next person (or the next Grok session) can continu
 - **Important scope:** Windows FreeGate currently uses Mihomo/OpenVPN in local system-proxy mode. It is not the native SoftEther VPN Client and does not provide a system-wide TUN. Native SoftEther service/adapter integration and the Tartarus Premium catalogue remain open tasks.
 
 Do not create a release tag, declare the package working, or merge the follow-up integration PR until the corrected Windows build and Android test/build have successful checks. Real-device/real-network connection smoke tests are separate from CI and are still required.
+
+
+---
+
+## 11. Native Windows SoftEther follow-through — 2026-12-13
+
+- The Windows FreeGate page now offers **SoftEther (native, full tunnel)** by default and **OpenVPN/Mihomo (proxy only)** as a separately selected fallback.
+- `windows/freegate/softether.py` drives the user's installed official SoftEther VPN Client via `vpncmd`: starts/checks the `sevpnclient` service, ensures a Tartarus virtual adapter, creates a Tartarus-owned account on the VPN Gate `vpngate` hub, uses the documented public `vpn` credentials and TCP 443, then waits for a connected status and verifies the external exit IP.
+- The SoftEther client itself is not bundled. The page's Install SoftEther link opens the official VPN Gate Windows guide; adapter/driver creation requires elevation. OpenVPN/Mihomo stays proxy-only and restores the previous WinINET configuration.
+- Native SoftEther controller tests cover host validation, command argument construction and status parsing. The Windows overlay and workflow copy/compile both controller test modules.
+- **Not yet runtime-verified:** SoftEther has not been installed/connected on a real Windows 10/11 device in this session. The last CI run failed earlier at an exact donor UI page-map anchor; that anchor is now corrected. The next Actions run must prove both the overlay and installer build.
+- Android keeps its existing native SoftEther module; its direct live Auto Sub feed integration remains in Tartarus-Portal PR #1 and Android Actions still reports no run.
