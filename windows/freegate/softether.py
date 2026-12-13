@@ -52,14 +52,26 @@ class WindowsSoftEtherController:
         if not value or len(value) > 253:
             raise SoftEtherError("The selected VPN Gate server has no valid host.")
         try:
-            ipaddress.ip_address(value)
-            return value
+            address = ipaddress.ip_address(value)
         except ValueError:
-            pass
+            address = None
+        if address is not None:
+            if address.version != 4 or not address.is_global:
+                raise SoftEtherError("VPN Gate host must be a public IPv4 address.")
+            return str(address)
+
         if not re.fullmatch(r"[A-Za-z0-9.-]+", value):
             raise SoftEtherError("The selected VPN Gate host contains invalid characters.")
         if value.startswith(".") or value.endswith(".") or ".." in value:
             raise SoftEtherError("The selected VPN Gate host is malformed.")
+        labels = value.lower().split(".")
+        if len(labels) < 2 or labels[-1] in {"localhost", "local", "invalid", "test"}:
+            raise SoftEtherError("The selected VPN Gate host must be a public hostname.")
+        if any(
+            len(label) > 63 or not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?", label)
+            for label in labels
+        ):
+            raise SoftEtherError("The selected VPN Gate hostname is malformed.")
         return value
 
     @staticmethod
