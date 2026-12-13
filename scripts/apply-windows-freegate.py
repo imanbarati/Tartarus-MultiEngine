@@ -206,8 +206,8 @@ def main() -> None:
     )
     replace_once(
         ui,
-        '                "directRoutingPage")):\n',
-        '                "directRoutingPage", "freegatePage")):\n',
+        '"directRoutingPage")):',
+        '"directRoutingPage", "freegatePage")):',
         '"directRoutingPage", "freegatePage"',
     )
     replace_once(
