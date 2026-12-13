@@ -15,7 +15,7 @@ The pinned Windows codebase contains the desktop UI and packaging/build path for
 - UAC Direct
 - Tor
 
-The Tartarus Android app's Premium server catalogue and FreeGate/SoftEther integration are **not yet ported to Windows**. Foxy is also not included in this Windows build. The engine matrix tracks these gaps.
+The Tartarus Windows overlay now adds a dedicated **FreeGate / VPN Gate** page. It uses the official VPN Gate feed and the upstream `vpngate-auto-sub` ranking/config generator, with Mihomo's OpenVPN support for a country-aware, health-checked proxy pool. It is not the native SoftEther VPN Client. The native Windows SoftEther service/virtual-adapter integration and Tartarus Premium server catalogue remain outstanding. Foxy is also not included.
 
 ## Build locally
 
@@ -36,7 +36,9 @@ The wrapper redirects the in-app update checker to this repository so installed 
 
 - Pull requests and pushes to `main` build and test the Windows x64 packages, then upload them as a workflow artifact.
 - Pushing a version tag matching the pinned app version (currently `v1.1.4`) builds the same packages and publishes a GitHub Release here.
-- The packaged binaries are currently unsigned. SHA-256 checksums are generated for verification.
+- The packaged binaries are currently unsigned. SHA-256 checksums are generated for verification. The Windows VPN Gate backend uses Mihomo's local HTTP/SOCKS mixed proxy and only changes the Windows system proxy after a real outbound traffic check. It is not a system-wide TUN. It restores the user's prior WinINET proxy settings before stopping Mihomo.
+
+VPN Gate nodes are independently operated volunteer relays; do not treat them as trusted exits or use them for sensitive traffic. Third-party notices and the Mihomo GPL-3.0 license ship with the source/runtime package.
 
 To publish after merging the port and confirming the build, create and push the matching tag:
 
