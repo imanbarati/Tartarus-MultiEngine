@@ -2,7 +2,7 @@
 
 A unified multi-engine client project combining the Tartarus-Portal feature set with engines from UAC-SNI-Spoofer-Android and a Windows desktop client.
 
-> **Current status:** the Windows FreeGate page and VPN Gate OpenVPN/Mihomo backend are being integrated from the pinned Auto Sub feed. This is a working-source integration, not yet a verified Windows release. Native SoftEther on Windows and the Tartarus Premium catalogue remain outstanding. Android's native SoftEther engine already exists in Tartarus-Portal; the live VPN Gate feed integration is being added there separately.
+> **Current status:** Windows FreeGate now includes a native SoftEther/vpncmd full-tunnel backend (requires the official SoftEther VPN Client installed once) and an OpenVPN/Mihomo proxy fallback, both fed by the pinned VPN Gate Auto Sub generator. The Android base already has native SoftEther; its direct live Auto Sub feed is in Tartarus-Portal PR #1. Neither new integration is yet confirmed by a successful build or real-device/network test.
 
 ## Project components
 
@@ -10,7 +10,7 @@ A unified multi-engine client project combining the Tartarus-Portal feature set 
 - **Android engine donor:** [UAC-SNI-Spoofer-Android](https://github.com/Floxu1/UAC-SNI-Spoofer-Android).
 - **Windows client:** [UAC-SNI-Spoofer-Windows](https://github.com/Floxu1/UAC-SNI-Spoofer-Windows), pinned under `windows/client`.
 
-The pinned Windows code includes Xray/Patterniha, UAC PoW (Aether/WARP + Psiphon), UAC Direct and Tor. The Tartarus Windows overlay adds the VPN Gate Auto Sub generator, a checksum-pinned Mihomo runtime and a dedicated FreeGate page using the OpenVPN/Mihomo backend. It does not claim to implement the native SoftEther VPN Client on Windows. The Premium catalogue and Foxy remain outstanding.
+The pinned Windows code includes Xray/Patterniha, UAC PoW (Aether/WARP + Psiphon), UAC Direct and Tor. The Tartarus Windows overlay adds the VPN Gate Auto Sub generator, native SoftEther through the installed Windows VPN Client/vpncmd, and a checksum-pinned Mihomo OpenVPN fallback. Native SoftEther creates a Windows virtual adapter/full-tunnel route; the fallback only sets WinINET proxy settings. The Premium catalogue and Foxy remain outstanding.
 
 ## Start here (for humans and AIs)
 
@@ -28,7 +28,7 @@ git submodule update --init --recursive
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-windows.ps1
 ```
 
-The Windows GitHub Actions workflow builds and tests portable, MSI and setup packages on pull requests and pushes to `main`. The current failure was traced to an empty PyInstaller `--distpath`; the new wrapper passes explicit paths and runs FreeGate regression tests before packaging. The corrected build still needs a successful Windows Actions run. A tag matching the Windows client version (currently `v1.1.4`) publishes the packages as a GitHub Release in this repository. See [docs/BUILD.md](docs/BUILD.md).
+The Windows GitHub Actions workflow builds and tests portable, MSI and setup packages on pull requests and pushes to `main`. Two Windows build failures were diagnosed and fixed in the overlay: an empty PyInstaller `--distpath`, followed by a page-map anchor mismatch while applying the FreeGate patch. The corrected overlay now includes tests for the native SoftEther command builder and fallback controller; the latest Windows Actions run still needs to confirm it. A tag matching the Windows client version (currently `v1.1.4`) publishes the packages as a GitHub Release in this repository. See [docs/BUILD.md](docs/BUILD.md).
 
 ## Licensing
 
