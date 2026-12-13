@@ -153,10 +153,12 @@ def main() -> None:
 
     ui = client / "uac_desktop" / "ui.py"
     replace_once(
-        ui,
-        "from .tor_ui import ENGINE_TOR, TorPanel\n",
-        "from .tor_ui import ENGINE_TOR, TorPanel\nfrom .vpngate.ui import FreeGatePage\n",
-        "from .vpngate.ui import FreeGatePage",
+        packager,
+        '    copy_item(ROOT / "bin" / "LICENSE", licenses / "Xray-LICENSE.txt")\n',
+        '    copy_item(ROOT / "bin" / "LICENSE", licenses / "Xray-LICENSE.txt")\n'
+        '    copy_item(ROOT / "bin" / "mihomo-LICENSE", licenses / "Mihomo-GPL-3.0.txt")\n'
+        '    copy_item(ROOT / "uac_desktop" / "vpngate" / "LICENSE.vpngate-auto-sub", licenses / "VPNGate-Auto-Sub-MIT.txt")\n',
+        'VPNGate-Auto-Sub-MIT.txt',
     )
     replace_once(
         ui,
@@ -282,7 +284,7 @@ def main() -> None:
 
     write_build_script(client)
     print("Windows FreeGate overlay applied.")
-    print("Included VPN Gate volunteer feed + Mihomo/OpenVPN; SoftEther remains a separate native-client task.")
+    print("Included VPN Gate Auto Sub, native SoftEther and OpenVPN/Mihomo fallback.")
 
 
 if __name__ == "__main__":
