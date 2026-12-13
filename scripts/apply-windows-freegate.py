@@ -56,9 +56,9 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "Running VPN Gate integration regression tests..."
-python -m unittest uac_desktop.vpngate.test_controller
+python -m unittest uac_desktop.vpngate.test_controller uac_desktop.vpngate.test_softether
 if ($LASTEXITCODE -ne 0) {
-    throw "VPN Gate controller tests failed with exit code $LASTEXITCODE"
+    throw "VPN Gate / SoftEther controller tests failed with exit code $LASTEXITCODE"
 }
 
 if (-not $UsePreparedEngines) {
@@ -144,7 +144,7 @@ def main() -> None:
 
     package = client / "uac_desktop" / "vpngate"
     package.mkdir(parents=True, exist_ok=True)
-    for name in ("__init__.py", "controller.py", "ui.py", "test_controller.py"):
+    for name in ("__init__.py", "controller.py", "softether.py", "ui.py", "test_controller.py", "test_softether.py"):
         copy_file(overlay / name, package / name)
     copy_file(upstream / "scripts" / "build_clash.py", package / "build_clash.py")
     copy_file(upstream / "LICENSE", package / "LICENSE.vpngate-auto-sub")
