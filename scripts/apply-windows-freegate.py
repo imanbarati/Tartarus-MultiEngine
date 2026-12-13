@@ -254,7 +254,9 @@ def main() -> None:
         "    ('bin/geosite.dat', 'bin'),\n",
         "    ('bin/geosite.dat', 'bin'),\n"
         "    ('bin/mihomo.exe', 'bin'),\n"
-        "    ('bin/mihomo-LICENSE', 'licenses/mihomo'),\n",
+        "    ('bin/mihomo-LICENSE', 'licenses/mihomo'),\n"
+        "    ('uac_desktop/vpngate/LICENSE.vpngate-auto-sub', 'licenses/vpngate'),\n"
+        "    ('docs/VPNGATE-THIRD-PARTY-NOTICES.md', 'licenses/vpngate'),\n",
         "('bin/mihomo.exe', 'bin')",
     )
 
@@ -264,15 +266,18 @@ def main() -> None:
         '    Path("_internal/bin/geosite.dat"),\n',
         '    Path("_internal/bin/geosite.dat"),\n'
         '    Path("_internal/bin/mihomo.exe"),\n'
-        '    Path("_internal/licenses/mihomo/mihomo-LICENSE"),\n',
+        '    Path("_internal/licenses/mihomo/mihomo-LICENSE"),\n'
+        '    Path("_internal/licenses/vpngate/LICENSE.vpngate-auto-sub"),\n'
+        '    Path("_internal/licenses/vpngate/VPNGATE-THIRD-PARTY-NOTICES.md"),\n',
         'Path("_internal/bin/mihomo.exe")',
     )
     replace_once(
         packager,
         '    copy_item(ROOT / "bin" / "sing-box-LICENSE", licenses / "sing-box-LICENSE.txt")\n',
         '    copy_item(ROOT / "bin" / "sing-box-LICENSE", licenses / "sing-box-LICENSE.txt")\n'
-        '    copy_item(ROOT / "bin" / "mihomo-LICENSE", licenses / "Mihomo-GPL-3.0.txt")\n',
-        'Mihomo-GPL-3.0.txt',
+        '    copy_item(ROOT / "bin" / "mihomo-LICENSE", licenses / "Mihomo-GPL-3.0.txt")\n'
+        '    copy_item(ROOT / "uac_desktop" / "vpngate" / "LICENSE.vpngate-auto-sub", licenses / "VPNGate-Auto-Sub-MIT.txt")\n',
+        'VPNGate-Auto-Sub-MIT.txt',
     )
 
     write_build_script(client)
