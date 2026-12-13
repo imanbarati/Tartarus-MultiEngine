@@ -217,3 +217,23 @@ This HANDOFF.md exists so the next person (or the next Grok session) can continu
 - Current output includes portable ZIP, MSI, setup EXE, source ZIP, release manifest and SHA-256 sums. Packages are unsigned.
 - **Not yet verified:** no Windows CI result or Windows 10/11 live tunnel smoke test has run in this repo. Do not call it release-ready until those pass.
 - **Remaining integration:** Tartarus Premium server catalogue and FreeGate/SoftEther UI/engine, Foxy, and full Tartarus branding. The current Windows client retains upstream UAC naming and appearance.
+
+
+---
+
+## 10. VPN Gate / FreeGate implementation update — 2026-12-13
+
+### Android — Tartarus-Portal
+- The `my-releases` base already contains the native `:softether` Android module, `TartarusSoftEther` connection lifecycle, FreeGate UI, and OpenVPN fallback seam.
+- PR #1 adds a direct HTTPS fetch of the official VPN Gate `/api/iphone/` CSV feed, JP+KR defaults, profile validation, IP deduplication, score/speed/ping ranking, and merging with the curated Tartarus panel list.
+- The implementation keeps the public-vpn shared relay tier below individual volunteer nodes, preserves the last good cache on feed failure, and sanitizes fetched OpenVPN profiles before handing them to the OpenVPN library.
+- The PR adds unit tests and makes the full Android build workflow eligible to run on the PR. As of this handoff, the repository Actions API has not reported a run; this work is not build-verified or merged.
+
+### Windows — Tartarus-MultiEngine
+- Added `windows/vpngate/auto-sub` at commit `32099b1dc2ddf9f227c5c6f16af9428885c9b6ba`.
+- Added `windows/freegate` and `scripts/apply-windows-freegate.py`. The overlay copies Auto Sub's generator and MIT notice into the client, adds a FreeGate page and a controller that verifies actual proxy traffic before applying WinINET settings.
+- Mihomo is pinned to official v1.19.35 Windows x64 compatible archive SHA-256 `ef7dd4dfd66a3c0f89325b6a69a946ca0962f5419c2e35df70d64647cde5dc6a`; GPL-3.0 notice is shipped with the runtime.
+- The first two Windows CI runs failed in the upstream PyInstaller invocation because its `--distpath` argument arrived empty. The overlay now overwrites `build.ps1` with absolute-path validation and a PowerShell argument array, and runs FreeGate controller regression tests before engine preparation. The corrected build has not yet been rerun.
+- **Important scope:** Windows FreeGate currently uses Mihomo/OpenVPN in local system-proxy mode. It is not the native SoftEther VPN Client and does not provide a system-wide TUN. Native SoftEther service/adapter integration and the Tartarus Premium catalogue remain open tasks.
+
+Do not create a release tag, declare the package working, or merge the follow-up integration PR until the corrected Windows build and Android test/build have successful checks. Real-device/real-network connection smoke tests are separate from CI and are still required.
