@@ -5,6 +5,8 @@ from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
+    QComboBox,
+    QHeaderView,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -76,7 +78,16 @@ class FreeGatePage(QWidget):
         row.setSpacing(10)
 
         country_label = self.main_window._bind_text(QLabel(), "کشورها", "Countries")
-        self.country_combo = self.main_window._create_freegate_country_combo()
+        self.country_combo = QComboBox()
+        for label, code in (
+            ("Japan + Korea (JP,KR)", "JP,KR"),
+            ("Japan (JP)", "JP"),
+            ("Korea (KR)", "KR"),
+            ("Sweden (SE)", "SE"),
+            ("Thailand (TH)", "TH"),
+            ("Russia (RU)", "RU"),
+        ):
+            self.country_combo.addItem(label, code)
         row.addWidget(country_label)
         row.addWidget(self.country_combo, 1)
 
@@ -110,7 +121,8 @@ class FreeGatePage(QWidget):
         self.table.setEditTriggers(QTableWidget.NoEditTriggers)
         self.table.setAlternatingRowColors(True)
         self.table.horizontalHeader().setStretchLastSection(True)
-        self.table.horizontalHeader().setSectionResizeMode(0, self.table.horizontalHeader().ResizeMode.Stretch)
+        self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.Stretch)
+        self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeToContents)
         outer.addWidget(self.table, 1)
 
         note = self.main_window._bind_text(
