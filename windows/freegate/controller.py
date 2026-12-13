@@ -55,11 +55,12 @@ class FreeGateController:
 
     @staticmethod
     def normalize_countries(value: str) -> str:
+        raw_items = str(value or "").split(",")
+        if not raw_items or any(not raw.strip() for raw in raw_items):
+            raise FreeGateError("Choose valid two-letter VPN Gate country codes.")
         items = []
-        for raw in str(value or "").split(","):
+        for raw in raw_items:
             code = raw.strip().upper()
-            if not code:
-                continue
             if not re.fullmatch(r"[A-Z]{2}", code):
                 raise FreeGateError(f"Invalid country code: {raw!r}")
             if code not in items:
