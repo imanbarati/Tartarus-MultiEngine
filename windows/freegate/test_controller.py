@@ -79,13 +79,13 @@ proxy-groups:
             def fake_main():
                 controller.config_path.parent.mkdir(parents=True, exist_ok=True)
                 controller.config_path.write_text(
-                    'mixed-port: 7890\\nproxies:\\n'
-                    '  - name: "JP-01-volunteer"\\n'
-                    '    type: openvpn\\n'
-                    '    server: 203.0.113.10\\n'
-                    '    port: 443\\n'
-                    'proxy-groups:\\n'
-                    '  - name: "Auto"\\n',
+                    'mixed-port: 7890\nproxies:\n'
+                    '  - name: "JP-01-volunteer"\n'
+                    '    type: openvpn\n'
+                    '    server: 203.0.113.10\n'
+                    '    port: 443\n'
+                    'proxy-groups:\n'
+                    '  - name: "Auto"\n',
                     encoding="utf-8",
                 )
                 print(json.dumps({"country": "JP,KR", "pool": {"total": 1}}))
