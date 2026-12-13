@@ -42,14 +42,15 @@
 - [x] Add Windows 2025 GitHub Actions build/test workflow
 - [x] Redirect the packaged app's update checker to Tartarus-MultiEngine releases
 - [x] Pin `vpngate-auto-sub` at `32099b1dc2ddf9f227c5c6f16af9428885c9b6ba`
-- [x] Add a Windows FreeGate page using the Auto Sub Mihomo/OpenVPN pool
-- [x] Pin Mihomo v1.19.35 and verify its Windows x64 archive SHA-256
-- [x] Restore the previous WinINET proxy settings on FreeGate disconnect
-- [x] Add Windows FreeGate controller regression tests to the packaging build
+- [x] Add a Windows FreeGate page using the Auto Sub server pool
+- [x] Add native SoftEther/vpncmd controller (VPN Gate hub, public credentials, TCP 443, virtual adapter and full-tunnel route)
+- [x] Add OpenVPN/Mihomo proxy-only fallback with pinned Mihomo v1.19.35 and archive SHA-256 verification
+- [x] Restore the previous WinINET proxy settings on OpenVPN/Mihomo disconnect
+- [x] Add native SoftEther and OpenVPN controller regression tests to the packaging build
 - [x] Fix the observed empty PyInstaller `--distpath` by passing absolute paths and argument arrays
 - [ ] Rerun Windows CI and obtain a green portable/MSI/installer build
 - [ ] Live connection smoke tests on Windows 10 and 11 (Xray, PoW, Direct, Tor, VPN Gate)
-- [ ] Implement native SoftEther VPN Client/service and virtual-adapter lifecycle on Windows (OpenVPN/Mihomo is not SoftEther)
+- [ ] Install/test the official SoftEther VPN Client on a Windows 10/11 machine and verify adapter creation, default route, connect/disconnect and exit-IP change
 - [ ] Port Tartarus Premium server catalogue to Windows
 - [ ] Decide whether to rebrand installer, executable, data directory and UI fully
 - [ ] Code-sign the installer and executable (requires a signing certificate)
@@ -65,9 +66,10 @@
 ### 2026-12-13 — Windows port and VPN Gate integration
 - Added `windows/client` as a pinned submodule at `c0a4bd9`; the upstream Xray, UAC PoW, Direct and Tor build paths remain the base.
 - Added a pinned `windows/vpngate/auto-sub` submodule and a Tartarus FreeGate overlay that installs Mihomo v1.19.35 after SHA-256 verification.
-- Added a FreeGate page for country pool refresh, Auto Sub ranking, automatic health-based selection, real traffic verification and WinINET proxy restoration. This is OpenVPN/Mihomo proxy mode, not a native SoftEther client or system-wide TUN.
-- Added regression tests and fixed the PowerShell/PyInstaller empty `--distpath` failure observed in the first two Windows runs.
-- The corrected build still requires a new green Windows Actions run and Windows 10/11 live connection tests. Native SoftEther and Premium catalogue integration remain open.
+- Added a FreeGate page using the pinned Auto Sub pool, with native SoftEther/vpncmd as the default Windows full-tunnel backend and OpenVPN/Mihomo as a separate proxy-only fallback.
+- Added native SoftEther setup, adapter/account management and exit-IP verification tests; the official SoftEther VPN Client must be installed once on Windows.
+- The first follow-up build corrected the empty PyInstaller `--distpath` but exposed an incorrect UI page-map insertion anchor. That anchor has been fixed; the next Windows CI run must confirm the complete overlay and packaging build.
+- Live Windows 10/11 native SoftEther and OpenVPN connection tests remain open. The Tartarus Premium catalogue remains outstanding.
 
 ### Android VPN Gate integration
 - Tartarus-Portal already contains the native SoftEther `:softether` module and FreeGate UI. The Auto Sub feed parser, JP/KR default pool, deduplication, merge policy and OpenVPN profile sanitization are submitted in Tartarus-Portal PR #1.
