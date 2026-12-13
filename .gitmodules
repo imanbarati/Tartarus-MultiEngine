@@ -1,3 +1,7 @@
 [submodule "windows/client"]
 	path = windows/client
 	url = https://github.com/Floxu1/UAC-SNI-Spoofer-Windows.git
+
+[submodule "windows/vpngate/auto-sub"]
+	path = windows/vpngate/auto-sub
+	url = https://github.com/imanbarati/vpngate-auto-sub.git

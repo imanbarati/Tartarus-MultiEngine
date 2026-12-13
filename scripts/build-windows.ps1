@@ -7,12 +7,28 @@ param(
 $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $clientRoot = Join-Path $repoRoot "windows/client"
+$overlayRoot = Join-Path $repoRoot "windows/freegate"
+$vpngateRoot = Join-Path $repoRoot "windows/vpngate/auto-sub"
 $expectedCommit = "c0a4bd92ccc302f18914a53f304f9fbd17581f57"
 $releaseRepository = "https://github.com/imanbarati/Tartarus-MultiEngine"
 $upstreamRepository = "https://github.com/Floxu1/UAC-SNI-Spoofer-Windows"
 
 if (-not (Test-Path -LiteralPath (Join-Path $clientRoot "release.ps1"))) {
     throw "Windows client source is missing. Run: git submodule update --init --recursive"
+}
+if (-not (Test-Path -LiteralPath (Join-Path $vpngateRoot "scripts/build_clash.py"))) {
+    throw "VPN Gate Auto Sub source is missing. Run: git submodule update --init --recursive"
+}
+
+Write-Host "Applying the Tartarus Windows FreeGate integration..."
+Push-Location $repoRoot
+try {
+    & python (Join-Path $repoRoot "scripts/apply-windows-freegate.py") --client-root $clientRoot --overlay-root $overlayRoot --vpngate-root $vpngateRoot
+    if ($LASTEXITCODE -ne 0) {
+        throw "Windows FreeGate overlay failed with exit code $LASTEXITCODE."
+    }
+} finally {
+    Pop-Location
 }
 
 $actualCommit = (& git -C $clientRoot rev-parse HEAD 2>$null)
@@ -45,7 +61,12 @@ $version = ($versionOutput | Select-Object -Last 1).ToString().Trim()
 Write-Host "Building Tartarus MultiEngine Windows x64 from upstream $actualCommit (app version $version)."
 
 $releaseScript = Join-Path $clientRoot "release.ps1"
-$releaseArgs = @("-WixPath", $WixPath)
+$releaseArgs = @(
+    "-DistRoot", (Join-Path $clientRoot "dist"),
+    "-WorkRoot", (Join-Path $clientRoot "build"),
+    "-OutputPath", (Join-Path $clientRoot "github_release"),
+    "-WixPath", $WixPath
+)
 if ($UsePreparedEngines) {
     $releaseArgs += "-UsePreparedEngines"
 }

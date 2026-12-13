@@ -7,6 +7,8 @@ on:
       - ".gitmodules"
       - "windows/**"
       - "scripts/build-windows.ps1"
+      - "scripts/apply-windows-freegate.py"
+      - "windows/freegate/**"
       - "docs/**"
       - "README.md"
       - ".github/workflows/windows-build.yml"
@@ -17,6 +19,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   windows-x64:
@@ -77,6 +83,11 @@ jobs:
           dotnet tool install wix --version 6.0.2 --tool-path $wixDir
           if ($LASTEXITCODE -ne 0) { throw "WiX Toolset installation failed." }
           "WIX_PATH=$wixDir\wix.exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Validate FreeGate overlay Python syntax
+        run: |
+          python -m py_compile scripts/apply-windows-freegate.py windows/freegate/__init__.py windows/freegate/controller.py windows/freegate/softether.py windows/freegate/ui.py windows/freegate/test_controller.py windows/freegate/test_softether.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build portable and installer packages
         run: |

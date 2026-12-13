@@ -2,7 +2,7 @@
 
 A unified multi-engine client project combining the Tartarus-Portal feature set with engines from UAC-SNI-Spoofer-Android and a Windows desktop client.
 
-> **Current status:** Android integration remains in progress. A reproducible Windows x64 build/packaging path is being added from the pinned UAC Windows desktop implementation. This does not yet mean the Tartarus Premium catalogue or FreeGate/SoftEther UI has been ported to Windows.
+> **Current status:** Windows FreeGate now includes a native SoftEther/vpncmd full-tunnel backend (requires the official SoftEther VPN Client installed once) and an OpenVPN/Mihomo proxy fallback, both fed by the pinned VPN Gate Auto Sub generator. The Android base already has native SoftEther; its direct live Auto Sub feed is in Tartarus-Portal PR #1. Neither new integration is yet confirmed by a successful build or real-device/network test.
 
 ## Project components
 
@@ -10,7 +10,7 @@ A unified multi-engine client project combining the Tartarus-Portal feature set 
 - **Android engine donor:** [UAC-SNI-Spoofer-Android](https://github.com/Floxu1/UAC-SNI-Spoofer-Android).
 - **Windows client:** [UAC-SNI-Spoofer-Windows](https://github.com/Floxu1/UAC-SNI-Spoofer-Windows), pinned under `windows/client`.
 
-The pinned Windows code currently includes the Xray/Patterniha path, UAC PoW (Aether/WARP + Psiphon), UAC Direct and Tor code paths, together with a Windows x64 packaging toolchain. Tartarus-specific Premium servers and FreeGate/SoftEther remain planned Windows integrations; Foxy is not included in the Windows build.
+The pinned Windows code includes Xray/Patterniha, UAC PoW (Aether/WARP + Psiphon), UAC Direct and Tor. The Tartarus Windows overlay adds the VPN Gate Auto Sub generator, native SoftEther through the installed Windows VPN Client/vpncmd, and a checksum-pinned Mihomo OpenVPN fallback. Native SoftEther creates a Windows virtual adapter/full-tunnel route; the fallback only sets WinINET proxy settings. The Premium catalogue and Foxy remain outstanding.
 
 ## Start here (for humans and AIs)
 
@@ -28,7 +28,7 @@ git submodule update --init --recursive
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-windows.ps1
 ```
 
-The Windows GitHub Actions workflow builds and tests portable, MSI and setup packages on pull requests and pushes to `main`. A tag matching the Windows client version (currently `v1.1.4`) publishes the packages as a GitHub Release in this repository. See [docs/BUILD.md](docs/BUILD.md).
+The Windows GitHub Actions workflow builds and tests portable, MSI and setup packages on pull requests and pushes to `main`. Two Windows build failures were diagnosed and fixed in the overlay: an empty PyInstaller `--distpath`, followed by a page-map anchor mismatch while applying the FreeGate patch. The corrected overlay now includes tests for the native SoftEther command builder and fallback controller; the latest Windows Actions run still needs to confirm it. A tag matching the Windows client version (currently `v1.1.4`) publishes the packages as a GitHub Release in this repository. See [docs/BUILD.md](docs/BUILD.md).
 
 ## Licensing
 

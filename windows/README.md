@@ -15,7 +15,12 @@ The pinned Windows codebase contains the desktop UI and packaging/build path for
 - UAC Direct
 - Tor
 
-The Tartarus Android app's Premium server catalogue and FreeGate/SoftEther integration are **not yet ported to Windows**. Foxy is also not included in this Windows build. The engine matrix tracks these gaps.
+The Tartarus Windows overlay adds a dedicated **FreeGate / VPN Gate** page with two explicitly separate backends:
+
+- **SoftEther (default):** native VPN Gate protocol through the official Windows SoftEther VPN Client and `vpncmd`. Tartarus creates a dedicated virtual adapter and connection profile, connects to the `vpngate` hub over TCP 443, and checks that the public exit IP changes. This is the full-tunnel option. Install the official SoftEther VPN Client once using the [VPN Gate Windows guide](https://www.vpngate.net/en/howto_softether.aspx); the FreeGate page has a button to open it. Driver installation needs Windows administrator permission.
+- **OpenVPN / Mihomo (fallback):** uses the upstream Auto Sub Mihomo pool and sets the WinINET system proxy only after a real traffic probe. It is proxy mode, not a system-wide TUN.
+
+The Tartarus Premium server catalogue and Foxy remain outstanding.
 
 ## Build locally
 
@@ -36,7 +41,9 @@ The wrapper redirects the in-app update checker to this repository so installed 
 
 - Pull requests and pushes to `main` build and test the Windows x64 packages, then upload them as a workflow artifact.
 - Pushing a version tag matching the pinned app version (currently `v1.1.4`) builds the same packages and publishes a GitHub Release here.
-- The packaged binaries are currently unsigned. SHA-256 checksums are generated for verification.
+- The packaged binaries are currently unsigned. SHA-256 checksums are generated for verification. Native SoftEther uses the separately installed VPN Client service and virtual network adapter. OpenVPN/Mihomo uses a local HTTP/SOCKS mixed proxy, changes WinINET only after a real outbound traffic check, and restores the previous proxy state on disconnect.
+
+VPN Gate nodes are independently operated volunteer relays; do not treat them as trusted exits or use them for sensitive traffic. Third-party notices and the Mihomo GPL-3.0 license ship with the source/runtime package. The SoftEther client is an external prerequisite and is not bundled by Tartarus.
 
 To publish after merging the port and confirming the build, create and push the matching tag:
 
