@@ -27,3 +27,7 @@ routing, logging practices and exit jurisdiction are not controlled by Tartarus.
 The client verifies actual traffic through the selected pool before enabling
 the Windows system proxy, but this is not a guarantee of server trustworthiness.
 Avoid sending sensitive traffic through volunteer exits.
+
+## External SoftEther prerequisite
+
+The native Windows backend invokes the user's separately installed SoftEther VPN Client via its `vpncmd` utility. It does not redistribute the SoftEther executable or driver. Install it from the official [VPN Gate Windows SoftEther guide](https://www.vpngate.net/en/howto_softether.aspx) and review the license presented by that installer. The Tartarus integration itself only sends documented local `vpncmd` commands to the installed client.
