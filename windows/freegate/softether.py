@@ -360,6 +360,11 @@ class WindowsSoftEtherController:
 
     def shutdown(self) -> None:
         self.cancel_connect()
+        # Do not require SoftEther to be installed just to exit Tartarus.
+        # A pending connect worker observes cancellation and performs its
+        # own AccountDisconnect before it exits.
+        if not self.connected:
+            return
         try:
             self.disconnect()
         except SoftEtherError as exc:
