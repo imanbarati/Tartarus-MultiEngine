@@ -17,7 +17,7 @@ from PySide6.QtWidgets import (
 )
 
 from .controller import FreeGateController
-from .softether import SOFTETHER_GUIDE_URL, SoftEtherError, WindowsSoftEtherController
+from .softether import SOFTETHER_GUIDE_URL, WindowsSoftEtherController
 
 
 class _FreeGateWorker(QThread):
@@ -36,7 +36,7 @@ class _FreeGateWorker(QThread):
 
 
 class FreeGatePage(QWidget):
-    """Bilingual Windows VPN Gate page (Mihomo/OpenVPN backend)."""
+    """Bilingual Windows VPN Gate page (native SoftEther + OpenVPN fallback)."""
 
     log_line = Signal(str)
 
@@ -136,7 +136,7 @@ class FreeGatePage(QWidget):
         self.table.setHorizontalHeaderLabels([
             self._text("سرور", "Server"),
             self._text("نشانی", "Host"),
-            self._text("درگاه", "Port"),
+            self._text("درگاه OpenVPN", "OpenVPN port"),
         ])
         self.table.setSelectionBehavior(QTableWidget.SelectRows)
         self.table.setEditTriggers(QTableWidget.NoEditTriggers)
@@ -312,7 +312,7 @@ class FreeGatePage(QWidget):
             disconnect,
             self._disconnected,
             "disconnecting",
-            "Restoring the previous Windows proxy",
+            "Disconnecting VPN Gate and restoring network routing",
         )
 
     def _disconnected(self, _result):
