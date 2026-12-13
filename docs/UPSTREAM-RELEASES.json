@@ -1,0 +1,842 @@
+{
+  "generated_at": "2026-12-13",
+  "spvpn": {
+    "repository": "https://github.com/pepsitman/spvpn",
+    "folder": "vendors/spvpn",
+    "commit": "a579a331eb28d91ba934bc4ac801a06e33b6ef8e",
+    "source_tree_note": "Repository tree contains README.md and latest.json only; release archives are external GitHub Release assets. No LICENSE file was present in the inspected tree.",
+    "latest_release": "v2026.12.13-1755",
+    "releases": [
+      {
+        "tag": "v2026.12.13-1755",
+        "published_at": "2026-12-13T14:02:58Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80530939,
+            "sha256": "sha256:7a3632124ceae5e5d49dbc0b239c3f8b943169c948649b97d3c6c47aeb2fb2ee",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1755/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40940351,
+            "sha256": "sha256:5bc3e7a143deaf354029b14c93ac20034fffcd0386b2e78ad23796e456cfd033",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1755/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78275709,
+            "sha256": "sha256:e96f5c0c01035de65fb27ad7ce7a015c07d879890d4c72213e553b1cfa362449",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1755/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69545767,
+            "sha256": "sha256:79ae210658a58cca81b7044b5e3615d00beee6420793b723f7dd93b8302f6e75",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1755/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 73122401,
+            "sha256": "sha256:dbbc5d32cc8a7ead48f7c5d6aa57155f3e4f74e3d314bfe1c46ce8b0247698ca",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1755/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.13-1730",
+        "published_at": "2026-12-13T13:33:48Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80530939,
+            "sha256": "sha256:7a3632124ceae5e5d49dbc0b239c3f8b943169c948649b97d3c6c47aeb2fb2ee",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1730/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40940351,
+            "sha256": "sha256:5bc3e7a143deaf354029b14c93ac20034fffcd0386b2e78ad23796e456cfd033",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1730/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78275709,
+            "sha256": "sha256:e96f5c0c01035de65fb27ad7ce7a015c07d879890d4c72213e553b1cfa362449",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1730/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69509419,
+            "sha256": "sha256:57434696e9d59eb4f17d5af78b7325f3c47c6e3a21851d053e79f1433a0d45a8",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1730/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 73122401,
+            "sha256": "sha256:dbbc5d32cc8a7ead48f7c5d6aa57155f3e4f74e3d314bfe1c46ce8b0247698ca",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1730/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.13-1655",
+        "published_at": "2026-12-13T13:22:41Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80530939,
+            "sha256": "sha256:7a3632124ceae5e5d49dbc0b239c3f8b943169c948649b97d3c6c47aeb2fb2ee",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1655/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40940351,
+            "sha256": "sha256:5bc3e7a143deaf354029b14c93ac20034fffcd0386b2e78ad23796e456cfd033",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1655/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78275709,
+            "sha256": "sha256:e96f5c0c01035de65fb27ad7ce7a015c07d879890d4c72213e553b1cfa362449",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1655/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69477710,
+            "sha256": "sha256:6a16c2ae32c35f5a20dc10569d6af21f2c9e788ff8ae88b89631daf3b87905a2",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1655/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 73122401,
+            "sha256": "sha256:dbbc5d32cc8a7ead48f7c5d6aa57155f3e4f74e3d314bfe1c46ce8b0247698ca",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1655/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.13-1645",
+        "published_at": "2026-12-13T12:56:13Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80530939,
+            "sha256": "sha256:7a3632124ceae5e5d49dbc0b239c3f8b943169c948649b97d3c6c47aeb2fb2ee",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1645/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40940351,
+            "sha256": "sha256:5bc3e7a143deaf354029b14c93ac20034fffcd0386b2e78ad23796e456cfd033",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1645/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78275709,
+            "sha256": "sha256:e96f5c0c01035de65fb27ad7ce7a015c07d879890d4c72213e553b1cfa362449",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1645/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69477712,
+            "sha256": "sha256:2a7ff9b0ed0e137226f3c8a0d577377ee8afb40c2c2bfe32886db53d8c0664cf",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1645/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 73122401,
+            "sha256": "sha256:dbbc5d32cc8a7ead48f7c5d6aa57155f3e4f74e3d314bfe1c46ce8b0247698ca",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.13-1645/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.12-0450",
+        "published_at": "2026-12-12T01:12:22Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80530939,
+            "sha256": "sha256:7a3632124ceae5e5d49dbc0b239c3f8b943169c948649b97d3c6c47aeb2fb2ee",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.12-0450/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40940351,
+            "sha256": "sha256:5bc3e7a143deaf354029b14c93ac20034fffcd0386b2e78ad23796e456cfd033",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.12-0450/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78275709,
+            "sha256": "sha256:e96f5c0c01035de65fb27ad7ce7a015c07d879890d4c72213e553b1cfa362449",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.12-0450/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69826669,
+            "sha256": "sha256:198f8d95fe9a8ec65d0dbddd54c60a4a896fd723ed5743b4defc155fa84eded0",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.12-0450/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 73122401,
+            "sha256": "sha256:dbbc5d32cc8a7ead48f7c5d6aa57155f3e4f74e3d314bfe1c46ce8b0247698ca",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.12-0450/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.11-1730",
+        "published_at": "2026-12-11T14:07:59Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80530939,
+            "sha256": "sha256:e971dad4cb9ff25804471b1c1539847a0a327a43edc5d8699a51d850b3ed24cd",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.11-1730/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40941326,
+            "sha256": "sha256:2f81727536864a99530fafd5147f69767d645bb75e1d3835b4a9fc5b8a22d9dc",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.11-1730/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78277938,
+            "sha256": "sha256:3ac308b874e141bf42293c1ab4c15abde7e4bd0516f7dbac9c2c4952a6930353",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.11-1730/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69811079,
+            "sha256": "sha256:c51a3638d6453c7a304d86a8d5a078ed7b7ae638d6ade4310c2d73881a697bbc",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.11-1730/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 73122401,
+            "sha256": "sha256:b46b7970d75cdf0542479be95a2f5e528f123efea44ffb6776f0875afafc2264",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.11-1730/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.11-1700",
+        "published_at": "2026-12-11T13:36:19Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80535035,
+            "sha256": "sha256:63dcefbf0a97df5adb6926e36f774aba3dc58afc34f6ad2f7efa7af2e76413df",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.11-1700/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40998473,
+            "sha256": "sha256:9accd3cb7471370d641b50fbbe67ccb04e4ae76dcb67f3d632aff3d0ca691bff",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.11-1700/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78281733,
+            "sha256": "sha256:ec7a7faeb2fe91c862e7caeb686b60ae3704c2fe9e6514cc8c23ee347cc40b57",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.11-1700/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69813138,
+            "sha256": "sha256:09ad60acf897a2336bb6f300fb497775c40e363d6572c78d5afad61c1bf7df51",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.11-1700/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 73083983,
+            "sha256": "sha256:b32e29e6c6fc4b295f97504d5c0ef8ef7ca1d7ab607779254f79ba748717c630",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.11-1700/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.11-1620",
+        "published_at": "2026-12-11T13:11:45Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80530939,
+            "sha256": "sha256:aaf4e253ef7ddf311fe29680b5d2ec7fc2e920e9642455d2eb61e12aa2d5412e",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.11-1620/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40992600,
+            "sha256": "sha256:0d85f916fd0bbf2707e462eca587579227c0969a8f97e847363697718e2f7b73",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.11-1620/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78354452,
+            "sha256": "sha256:e79f32f40a24530b789ccfd192e96845304b5700c78627f5bd6fcb04b621dfa1",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.11-1620/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69814263,
+            "sha256": "sha256:bfbb9cd43abf55444898375c8d88b3b2286f1ba6087b5c4ff951a8fa4885a084",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.11-1620/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 73050804,
+            "sha256": "sha256:04f80c26e4d2bcb961df56fedea5d3638b42dd1072e9b856522c1fcb47d7ed7a",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.11-1620/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.10-1000",
+        "published_at": "2026-12-10T06:08:47Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80530939,
+            "sha256": "sha256:c621399872a05f8581d6cd48d6d0316613c78f9efca4992944aa540fd04e3836",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.10-1000/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40940360,
+            "sha256": "sha256:b87fcc2b35831976767df8543de80c708acb348d763ab51878741a8661ac7e90",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.10-1000/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78292977,
+            "sha256": "sha256:3fc3bce0613a34b6b3d61793d1ec1a8659598e5997f80f67201460c5b89e3677",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.10-1000/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69899157,
+            "sha256": "sha256:63682200fb50173f12855f4873fc9137b75cd1c8921a7e1a011fdda4d20c1eb9",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.10-1000/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 73122401,
+            "sha256": "sha256:91998f9462139460526ee5d432dbfab6da801fe0fd7f74e1c872a078f7a70831",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.10-1000/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.10-0930",
+        "published_at": "2026-12-10T05:52:47Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80510459,
+            "sha256": "sha256:9202ecedfdd4ebef9ecbb224bc5c3ddc8f49883a9d7a8937d728e7e38cd35250",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.10-0930/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40811330,
+            "sha256": "sha256:4e54e30a3ca4dc05299e0cf6ff367398fcb250ef257fe8b342d8be7f5e18352d",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.10-0930/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78250272,
+            "sha256": "sha256:89f26a0ebadc5074f78a3a6b27fb757828d1e9bab059799beb15a3c09d7c6b72",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.10-0930/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69801798,
+            "sha256": "sha256:d0eda3f31af2517aca2409cf6f8c258abf37a20c74c944630db14ac4e48b4d95",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.10-0930/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 72972212,
+            "sha256": "sha256:be44a50891506a65c3ec9ed6cb030f07c22b72356396521e977cd9a66c0374ae",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.10-0930/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.09-1230",
+        "published_at": "2026-12-09T09:16:39Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80510459,
+            "sha256": "sha256:9202ecedfdd4ebef9ecbb224bc5c3ddc8f49883a9d7a8937d728e7e38cd35250",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-1230/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40811330,
+            "sha256": "sha256:4e54e30a3ca4dc05299e0cf6ff367398fcb250ef257fe8b342d8be7f5e18352d",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-1230/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78250272,
+            "sha256": "sha256:89f26a0ebadc5074f78a3a6b27fb757828d1e9bab059799beb15a3c09d7c6b72",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-1230/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69801798,
+            "sha256": "sha256:d0eda3f31af2517aca2409cf6f8c258abf37a20c74c944630db14ac4e48b4d95",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-1230/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 72969703,
+            "sha256": "sha256:86ab6f597acbf9abaef68f1cbb322dfeb3ab70a59db8d16b20c046366032c861",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-1230/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.09-0930",
+        "published_at": "2026-12-09T06:32:00Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80510459,
+            "sha256": "sha256:6576e9cb7bfb1fb36c3842a871ffdeb9231cb6d4888a6d34c888f3eb0a8a640c",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-0930/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40857156,
+            "sha256": "sha256:f6f28584220b40e73aeb67247b47cf24f746b5fbf9e7caf6c17b9b1a3951323b",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-0930/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78135653,
+            "sha256": "sha256:b31ca5ae54fe20fd1afe898b08bbc7df56b292116eabd33fb9484dd61617a222",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-0930/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69684707,
+            "sha256": "sha256:0c0b2bad21fc12a8d646fa005ef6a9d916dee8159818acb51271ad45dd7dc2ab",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-0930/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 73001485,
+            "sha256": "sha256:b5d785903f68517cc8d65205e46961f7f673b9d9107f3b6e28d69714b27aa4b7",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-0930/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.09-0830",
+        "published_at": "2026-12-09T05:35:30Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80510459,
+            "sha256": "sha256:001e62d5d967c020166a4b823587a33947d7c1c040652ed9f98321138257995d",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-0830/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40885865,
+            "sha256": "sha256:1553a43a1de27aefc62bf5b033ce84009497930194865a25f545e897392ecb55",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-0830/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78168866,
+            "sha256": "sha256:21ac0682766eaaafc8849314cb94eb66be3f6eb1141f714ba27ea1544ed11918",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-0830/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69720201,
+            "sha256": "sha256:27dc74c0cc392ae2c0b562880e91e5dfda2fd0a6e076e2dbba18664b7010bbd5",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-0830/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 72898623,
+            "sha256": "sha256:07c06d2a97514947f1a52bd5578596f856bb30b9a1e4d5fe535c72497f42d7c2",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-0830/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.09-0020",
+        "published_at": "2026-12-08T21:18:36Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80510459,
+            "sha256": "sha256:b8b9c2973759f8bbca95b3a888bfde8404b61571d2fdf7e7609f87048c3e1b44",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-0020/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40876599,
+            "sha256": "sha256:4cffc14bab487bf59a5be33e4a2f2190381031521b58693c22234326e6cbfde0",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-0020/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 81621897,
+            "sha256": "sha256:6a5c4342f48d095e2b585f8a64984631b4b13be082eda2966d3ece1caebe0758",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-0020/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 73194838,
+            "sha256": "sha256:510ab8afd7889b8c2b16ef69817ae46f8a3d10bdb0e33e321239227ab03d77b0",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-0020/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 73000117,
+            "sha256": "sha256:b9f7ab50eb568c36594e5ab91220f84abefc76360944813f2818f51477cfab2e",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.09-0020/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.08-2140",
+        "published_at": "2026-12-08T18:20:01Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80502267,
+            "sha256": "sha256:7b6630768b1b6c6086243a4673ee72212e0bbcc23edb61acdaadec3320c097ad",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-2140/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40760570,
+            "sha256": "sha256:36d7fe4ba59ebcdee386d9a4ada5bea81b8990d1da920952ccac3756fb208ae1",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-2140/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78133406,
+            "sha256": "sha256:c6541e516c0749b62c8dbf817d0d20c029711ef65e2d6d79015f80e02c47d147",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-2140/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69687606,
+            "sha256": "sha256:99497d6432c2a28bcd3e844ef66e5a2f32e4955d2ce775332249aff790a099db",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-2140/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 72913660,
+            "sha256": "sha256:8a15ac4245ec19bb41bcd7ca3f892aa2a32ba4d6ca59ecae4f0e84e64dc5543b",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-2140/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.08-1344",
+        "published_at": "2026-12-08T10:22:41Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80494075,
+            "sha256": "sha256:f148889e45b797395e4b4f66d433d8bd044299bc2076693fe41aad66bc0c1386",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-1344/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40858689,
+            "sha256": "sha256:d20f9a28d3633f4b0c9a0eb0d1c1cc939f549a51945843744484f8ce2ef29aab",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-1344/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78112276,
+            "sha256": "sha256:7505ae10716f516d6bf76330c3fd18254c9e4e09a2ad13b20cf473d8a0a7faeb",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-1344/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69665175,
+            "sha256": "sha256:31feada37fed236bf4aaa3441d3c10c0eec24a7922df9c18931595ecd60ca02f",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-1344/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 72895836,
+            "sha256": "sha256:abda6e33b0714a3d5b92ccdf526f88dcefe79bfde6bbbee85cf55c3b143fe6d4",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-1344/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.08-1050",
+        "published_at": "2026-12-08T07:24:39Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80494075,
+            "sha256": "sha256:bf53267b678cb0cd1332ce03aa6ffbf5b3e749e3e1fb64da9bbaa21f2c20cb22",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-1050/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40858626,
+            "sha256": "sha256:a1975afc0d31b092707be5d15ec85845e744e00379654f890119155a30949e9d",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-1050/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78124188,
+            "sha256": "sha256:439f1f38a5790e335c81b3f7a2f4eea6b214689bb8cbe82b8bda46e43deecb2a",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-1050/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69682875,
+            "sha256": "sha256:27826e2647c32b1f016b71e366f06b9ad1280a2ea3870b8473758fc3c2394e2c",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-1050/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 72895836,
+            "sha256": "sha256:ac1cc7207411d73df9fea98cf030e7021a797a17fe639f9bcd6db1b053139fb0",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-1050/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.08-0130",
+        "published_at": "2026-12-07T21:28:54Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80494075,
+            "sha256": "sha256:078c6cef3bf48f6c9a08fad6557faa0c90edbc7733013c111fb2966434ac34b5",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-0130/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40858628,
+            "sha256": "sha256:0461ad57864f27eebec5f67d1cef76eb5d730bd50bd49fcc21c62e71a849a48c",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-0130/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78069811,
+            "sha256": "sha256:d1005994f0268925a6a37084713c477b406220cc64bac3fa1c08d5162f5e0671",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-0130/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69629089,
+            "sha256": "sha256:d96bbf81f7605613034dfba7f1bc75367de13b80ed21019aab9ee4d8e187b7de",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-0130/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 72895839,
+            "sha256": "sha256:7489cd3a06bf366af64a30b712254765ebc2e23503e351d0d3f7478eb2ffb00f",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-0130/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.08-0115",
+        "published_at": "2026-12-07T21:13:04Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80489979,
+            "sha256": "sha256:b2591b14e6039e8f71fa10fde3ac19fb73944b3dcd53cf16e3f7d3b4c17d9322",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-0115/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40875902,
+            "sha256": "sha256:0b4e157efa24e35ab3061afc3a2c77cf44cff38762c578108c7b2344087fb91e",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-0115/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78093436,
+            "sha256": "sha256:2663efc4cc82572304ccbb47bac36154d899267f1dd68b7c74d0849e0fa167c1",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-0115/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69636935,
+            "sha256": "sha256:9d46f744ec67da02496f1718f338b0b2986116f625e4828b72436025a1b934ed",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-0115/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 72868761,
+            "sha256": "sha256:a913fb852a55222063a49115589b9ad537fdc131e9bcff725211a2629c205eb3",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.08-0115/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.07-1715",
+        "published_at": "2026-12-07T13:43:21Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80489979,
+            "sha256": "sha256:8f528d28ffadbc87139cb93792bdab4f83a276afe81867059bf74bac4febfbde",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.07-1715/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40808096,
+            "sha256": "sha256:90306ae1776d1e6a92e5f9c0a3240045e30f1d901fcb1078fc4239aff4a34276",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.07-1715/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 77385211,
+            "sha256": "sha256:08e33c45b460a61e896efa109c2fce7160c9aeaa3c3dbfebc07696767ee7bbb2",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.07-1715/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69571471,
+            "sha256": "sha256:c9a51a2135591af4ab9707b9e7c6a04ebaaf71749a345eb7a4ec3585d72c7694",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.07-1715/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 72922441,
+            "sha256": "sha256:a113eb72b2109324284e8ceb825cb51405fd03c060a008177862ef9956cbe1fb",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.07-1715/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.07-1445",
+        "published_at": "2026-12-07T11:16:53Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80473595,
+            "sha256": "sha256:0f0beedeb976107d2784087c9f7b8a130dc56db8b0e054e34e209ae7a731d353",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.07-1445/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40762258,
+            "sha256": "sha256:c28228d19a71045496f43e756cfdfcb27f08e89d262620336d462d9110288b35",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.07-1445/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 78106077,
+            "sha256": "sha256:45629930f81cf302940385c6fbe86a29f46900cb8569c659040d4926721ce046",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.07-1445/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69654752,
+            "sha256": "sha256:46bdcfd9c124f446412e919ecdb76f94ffc85871a1da922fa72e6a0154626585",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.07-1445/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 72863626,
+            "sha256": "sha256:7a7a15b919bbe2b53bb4f1a703a479e8c623b3ffc91f1345d7ddefb68921e0f4",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.07-1445/SpVPN-windows-amd64.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v2026.12.07-1229",
+        "published_at": "2026-12-07T10:47:14Z",
+        "assets": [
+          {
+            "name": "app-debug.apk",
+            "size_bytes": 80473595,
+            "sha256": "sha256:3b9a39da7efef0b0017d8884f2b68e6ce93490266aa0966d71c7ad241af553ef",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.07-1229/app-debug.apk"
+          },
+          {
+            "name": "SpVPN-linux-amd64.tar.gz",
+            "size_bytes": 40818796,
+            "sha256": "sha256:5af8cf732fc249493c853c25c194d03730ff8b5de49e88d8a54ff971efbfd189",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.07-1229/SpVPN-linux-amd64.tar.gz"
+          },
+          {
+            "name": "SpVPN-macos-arm64.dmg",
+            "size_bytes": 77795641,
+            "sha256": "sha256:e87fa0c81d226cd31a23155947588298db86cda2a2dc682f4f133770673579c6",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.07-1229/SpVPN-macos-arm64.dmg"
+          },
+          {
+            "name": "SpVPN-macos-arm64.zip",
+            "size_bytes": 69566807,
+            "sha256": "sha256:36748fd5242f300db65d6858f02ad30d2a0798f6ef20138d73b246d974c80e8f",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.07-1229/SpVPN-macos-arm64.zip"
+          },
+          {
+            "name": "SpVPN-windows-amd64.zip",
+            "size_bytes": 72878262,
+            "sha256": "sha256:e36d439f3c3e505d57214408e02976c527d90293004846946ca60764f2ad879c",
+            "url": "https://github.com/pepsitman/spvpn/releases/download/v2026.12.07-1229/SpVPN-windows-amd64.zip"
+          }
+        ]
+      }
+    ]
+  },
+  "usque_app": {
+    "repository": "https://github.com/imanbarati/usque-app",
+    "folder": "vendors/usque-app",
+    "commit": "f0358c5638929e7ad76565fcbdf3a38270498bda",
+    "branch": "main",
+    "license": "MIT",
+    "latest_release": null,
+    "note": "The GitHub releases/latest endpoint returned 404 during inspection; source is pinned to main."
+  },
+  "snimirage": {
+    "repository": "https://github.com/parsa222/SniMirage",
+    "folder": "vendors/SniMirage",
+    "tag": "v3.6.1",
+    "commit": "f941cf61682e8c261436fbd09afb81282bae40df",
+    "license": "MIT",
+    "nested_submodules": [
+      {
+        "path": "xray-core",
+        "repository": "https://github.com/parsa222/Xray-core",
+        "branch": "Decoy222",
+        "commit": "61d5191bb999c9b79d73a06d6889127cbec4e8ac"
+      }
+    ],
+    "assets": [
+      {
+        "name": "easy-mirage",
+        "size_bytes": 70317,
+        "sha256": "sha256:e6bc040bfc66431c1248ef0edfebe3f2263a7a1cc4b976f78e4532aac5ca2b82",
+        "url": "https://github.com/parsa222/SniMirage/releases/download/v3.6.1/easy-mirage"
+      },
+      {
+        "name": "snimirage",
+        "size_bytes": 70316,
+        "sha256": "sha256:96f5fac88c64c1e9e675beea3df17f756af77f75f04b74b392e65c589e110cc0",
+        "url": "https://github.com/parsa222/SniMirage/releases/download/v3.6.1/snimirage"
+      }
+    ]
+  }
+}

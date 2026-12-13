@@ -5,3 +5,17 @@
 [submodule "windows/vpngate/auto-sub"]
 	path = windows/vpngate/auto-sub
 	url = https://github.com/imanbarati/vpngate-auto-sub.git
+
+[submodule "vendors/spvpn"]
+	path = vendors/spvpn
+	url = https://github.com/pepsitman/spvpn.git
+	branch = main
+
+[submodule "vendors/usque-app"]
+	path = vendors/usque-app
+	url = https://github.com/imanbarati/usque-app.git
+	branch = main
+
+[submodule "vendors/SniMirage"]
+	path = vendors/SniMirage
+	url = https://github.com/parsa222/SniMirage.git

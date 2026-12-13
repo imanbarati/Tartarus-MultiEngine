@@ -30,6 +30,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-windows.ps1
 
 The Windows GitHub Actions workflow builds and tests portable, MSI and setup packages on pull requests and pushes to `main`. Two Windows build failures were diagnosed and fixed in the overlay: an empty PyInstaller `--distpath`, followed by a page-map anchor mismatch while applying the FreeGate patch. The corrected overlay now includes tests for the native SoftEther command builder and fallback controller; the latest Windows Actions run still needs to confirm it. A tag matching the Windows client version (currently `v1.1.4`) publishes the packages as a GitHub Release in this repository. See [docs/BUILD.md](docs/BUILD.md).
 
+## Additional upstream clients and engines
+
+These full source folders are pinned as submodules under `vendors/`; initialize them and SniMirage's nested Xray dependency with `git submodule update --init --recursive`.
+
+| Folder | Upstream revision | Purpose |
+|---|---|---|
+| `vendors/spvpn` | [pepsitman/spvpn@a579a331eb28](https://github.com/pepsitman/spvpn) | Release catalogue and `latest.json`; all 22 release asset inventories and SHA-256 digests are indexed in [UPSTREAM-RELEASES.json](docs/UPSTREAM-RELEASES.json). |
+| `vendors/usque-app` | [imanbarati/usque-app@f0358c563892](https://github.com/imanbarati/usque-app) | Full Windows/macOS/Linux/Android WARP-compatible client source (MIT). |
+| `vendors/SniMirage` | [parsa222/SniMirage v3.6.1](https://github.com/parsa222/SniMirage/releases/tag/v3.6.1) | Linux SNI-middleware-evasion research PoC (MIT), with nested Xray-core submodule. |
+
+SpVPN's large platform archives stay on their upstream release page rather than being duplicated into Git history. Use `scripts/fetch-spvpn-release.ps1 -Version <tag>` to download a selected version into `vendors/spvpn/release-assets/` with SHA-256 verification. The SpVPN source repository itself is a release index, not the application source, and no LICENSE file was present in its inspected tree; do not redistribute those binaries until terms are confirmed.
+
 ## Licensing
 
 The project combines GPL-3.0, MPL-2.0, AGPL-3.0 and other third-party components. Preserve upstream licenses and notices. Do not distribute binaries until the applicable notices and source-offer requirements have been reviewed. See [docs/LICENSING.md](docs/LICENSING.md).

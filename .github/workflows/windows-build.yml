@@ -84,10 +84,17 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "WiX Toolset installation failed." }
           "WIX_PATH=$wixDir\wix.exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
-      - name: Validate FreeGate overlay Python syntax
+      - name: Validate FreeGate overlay and PowerShell syntax
         run: |
           python -m py_compile scripts/apply-windows-freegate.py windows/freegate/__init__.py windows/freegate/controller.py windows/freegate/softether.py windows/freegate/ui.py windows/freegate/test_controller.py windows/freegate/test_softether.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $tokens = $null
+          $parseErrors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path 'windows/freegate/install-vpngate.ps1'), [ref]$tokens, [ref]$parseErrors) | Out-Null
+          if ($parseErrors.Count -gt 0) {
+            $parseErrors | Format-List | Out-String | Write-Error
+            throw "FreeGate PowerShell installer contains parse errors."
+          }
 
       - name: Build portable and installer packages
         run: |
