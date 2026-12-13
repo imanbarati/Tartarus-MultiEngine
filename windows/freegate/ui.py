@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from PySide6.QtCore import QThread, Signal, Qt
+import time
+
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -211,9 +213,9 @@ class FreeGatePage(QWidget):
         pow = window.pow_controller
         if pow.busy:
             pow.disconnect(quiet=True)
-            deadline = __import__("time").monotonic() + 22
+            deadline = time.monotonic() + 22
             while pow.busy and __import__("time").monotonic() < deadline:
-                __import__("time").sleep(0.1)
+                time.sleep(0.1)
             if pow.busy:
                 raise RuntimeError("UAC PoW did not release its tunnel before FreeGate startup.")
 
@@ -294,7 +296,7 @@ class FreeGatePage(QWidget):
     def shutdown(self):
         worker = self._worker
         if worker is not None and worker.isRunning():
-            worker.wait(5000)
+            worker.wait(60000)
         try:
             self.controller.shutdown()
         finally:
