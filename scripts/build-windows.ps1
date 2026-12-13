@@ -36,8 +36,8 @@ if ($config.Contains($upstreamRepository)) {
 }
 [IO.File]::WriteAllText($configPath, $config, [Text.UTF8Encoding]::new($false))
 
-$versionFile = Join-Path $clientRoot "uac_desktop/__init__.py"
-$versionOutput = & python -c "import runpy; p=runpy.run_path(r'$versionFile'); print(p['__version__'])"
+$env:PYTHONPATH = "$clientRoot$([IO.Path]::PathSeparator)$env:PYTHONPATH"
+$versionOutput = & python -c "from uac_desktop import __version__; print(__version__)"
 if ($LASTEXITCODE -ne 0 -or -not $versionOutput) {
     throw "Could not read the Windows client version."
 }
