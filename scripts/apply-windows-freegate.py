@@ -35,8 +35,6 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
-# Resolve defaults explicitly. A blank argument must never collapse the
-# following PyInstaller --distpath argument in PowerShell's native binder.
 if ([string]::IsNullOrWhiteSpace($DistRoot)) {
     $DistRoot = Join-Path $PSScriptRoot 'dist'
 }
@@ -51,15 +49,11 @@ $distDir = Join-Path $DistRoot 'UAC-Spoofer-Desktop'
 
 Write-Host "Installing Python requirements..."
 python -m pip install -r .\requirements.txt 'Pillow>=10,<13'
-if ($LASTEXITCODE -ne 0) {
-    throw "pip failed with exit code $LASTEXITCODE"
-}
+if ($LASTEXITCODE -ne 0) { throw "pip failed with exit code $LASTEXITCODE" }
 
-Write-Host "Running VPN Gate integration regression tests..."
+Write-Host "Running VPN Gate / SoftEther regression tests..."
 python -m unittest uac_desktop.vpngate.test_controller uac_desktop.vpngate.test_softether
-if ($LASTEXITCODE -ne 0) {
-    throw "VPN Gate / SoftEther controller tests failed with exit code $LASTEXITCODE"
-}
+if ($LASTEXITCODE -ne 0) { throw "VPN Gate / SoftEther tests failed with exit code $LASTEXITCODE" }
 
 if (-not $UsePreparedEngines) {
     Write-Host "Preparing network engines..."
@@ -69,9 +63,7 @@ if (-not $UsePreparedEngines) {
 
 Write-Host "Preparing and verifying Tor Expert Bundle..."
 python -c "from uac_desktop.tor.binaries import main; raise SystemExit(main())" --bundled
-if ($LASTEXITCODE -ne 0) {
-    throw 'Tor Expert Bundle preparation failed.'
-}
+if ($LASTEXITCODE -ne 0) { throw 'Tor Expert Bundle preparation failed.' }
 
 Write-Host "Preparing checksum-pinned Mihomo VPN Gate runtime..."
 & .\tools\install-vpngate.ps1
@@ -92,14 +84,10 @@ if ([string]::IsNullOrWhiteSpace($pyInstallerArgs[5])) {
     throw 'PyInstaller output directory is blank; refusing to run an invalid build.'
 }
 & python @pyInstallerArgs
-if ($LASTEXITCODE -ne 0) {
-    throw "PyInstaller failed with exit code $LASTEXITCODE"
-}
+if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed with exit code $LASTEXITCODE" }
 
 $exe = Join-Path $distDir 'UAC-Spoofer-Desktop.exe'
-if (-not (Test-Path -LiteralPath $exe)) {
-    throw "Build finished without producing $exe"
-}
+if (-not (Test-Path -LiteralPath $exe)) { throw "Build finished without producing $exe" }
 
 Write-Host "Building the standalone update worker..."
 $workerArgs = @(
@@ -153,12 +141,10 @@ def main() -> None:
 
     ui = client / "uac_desktop" / "ui.py"
     replace_once(
-        packager,
-        '    copy_item(ROOT / "bin" / "LICENSE", licenses / "Xray-LICENSE.txt")\n',
-        '    copy_item(ROOT / "bin" / "LICENSE", licenses / "Xray-LICENSE.txt")\n'
-        '    copy_item(ROOT / "bin" / "mihomo-LICENSE", licenses / "Mihomo-GPL-3.0.txt")\n'
-        '    copy_item(ROOT / "uac_desktop" / "vpngate" / "LICENSE.vpngate-auto-sub", licenses / "VPNGate-Auto-Sub-MIT.txt")\n',
-        'VPNGate-Auto-Sub-MIT.txt',
+        ui,
+        "from .tor_ui import ENGINE_TOR, TorPanel\n",
+        "from .tor_ui import ENGINE_TOR, TorPanel\nfrom .vpngate.ui import FreeGatePage\n",
+        "from .vpngate.ui import FreeGatePage",
     )
     replace_once(
         ui,
@@ -275,8 +261,8 @@ def main() -> None:
     )
     replace_once(
         packager,
-        '    copy_item(ROOT / "bin" / "sing-box-LICENSE", licenses / "sing-box-LICENSE.txt")\n',
-        '    copy_item(ROOT / "bin" / "sing-box-LICENSE", licenses / "sing-box-LICENSE.txt")\n'
+        '    copy_item(ROOT / "bin" / "LICENSE", licenses / "Xray-LICENSE.txt")\n',
+        '    copy_item(ROOT / "bin" / "LICENSE", licenses / "Xray-LICENSE.txt")\n'
         '    copy_item(ROOT / "bin" / "mihomo-LICENSE", licenses / "Mihomo-GPL-3.0.txt")\n'
         '    copy_item(ROOT / "uac_desktop" / "vpngate" / "LICENSE.vpngate-auto-sub", licenses / "VPNGate-Auto-Sub-MIT.txt")\n',
         'VPNGate-Auto-Sub-MIT.txt',
