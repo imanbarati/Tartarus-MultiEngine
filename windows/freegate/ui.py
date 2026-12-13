@@ -203,26 +203,42 @@ class FreeGatePage(QWidget):
         if warnings:
             self._append_log(warnings[-600:])
 
+    def _stop_existing_engines_and_connect(self):
+        """Stop all other VPN owners before FreeGate takes the proxy."""
+        window = self.main_window
+        window.engine.stop(notify=True)
+
+        pow = window.pow_controller
+        if pow.busy:
+            pow.disconnect(quiet=True)
+            deadline = __import__("time").monotonic() + 22
+            while pow.busy and __import__("time").monotonic() < deadline:
+                __import__("time").sleep(0.1)
+            if pow.busy:
+                raise RuntimeError("UAC PoW did not release its tunnel before FreeGate startup.")
+
+        direct = window.direct_controller
+        if direct.busy:
+            direct.stop()
+            if not direct.coordinator.wait(18):
+                raise RuntimeError("Direct engine did not release its tunnel before FreeGate startup.")
+
+        tor = window.tor_controller
+        if tor.busy:
+            tor.stop()
+            if not tor.coordinator.wait(18):
+                raise RuntimeError("Tor did not release its tunnel before FreeGate startup.")
+
+        return self.controller.connect()
+
     def connect(self):
         if self.active:
             return
-        # The app has several VPN engines. Stop them on the GUI thread
-        # before the FreeGate sidecar takes ownership of the Windows proxy.
-        for stop in (
-            lambda: self.main_window.engine.stop(),
-            lambda: self.main_window.pow_controller.disconnect(quiet=True),
-            lambda: self.main_window.direct_controller.stop(),
-            lambda: self.main_window.tor_controller.stop(),
-        ):
-            try:
-                stop()
-            except Exception as exc:
-                self._append_log(f"Existing engine shutdown warning: {exc}")
         self._run(
-            self.controller.connect,
+            self._stop_existing_engines_and_connect,
             self._connected,
             "connecting",
-            "Waiting for a working VPN Gate route",
+            "Stopping other engines, then verifying a VPN Gate route",
         )
 
     def _connected(self, result):
@@ -230,6 +246,7 @@ class FreeGatePage(QWidget):
         self.main_window.freegate_active = True
         self.main_window.engine_switch.setEnabled(False)
         self.main_window.connect_button.setEnabled(False)
+        self.main_window._sync_engine_nav()
         self._set_state(
             "connected",
             f"Windows proxy is routed through 127.0.0.1:{result.get('port', 7890)}.",
@@ -250,6 +267,7 @@ class FreeGatePage(QWidget):
         self.main_window.freegate_active = False
         self.main_window.engine_switch.setEnabled(True)
         self.main_window.connect_button.setEnabled(True)
+        self.main_window._sync_engine_nav()
         self._set_state("idle", "Disconnected. Your previous Windows proxy settings were restored.")
 
     def _failed(self, message: str):
@@ -260,6 +278,7 @@ class FreeGatePage(QWidget):
             self.main_window.freegate_active = False
             self.main_window.engine_switch.setEnabled(True)
             self.main_window.connect_button.setEnabled(True)
+            self.main_window._sync_engine_nav()
 
     def _worker_finished(self):
         self._busy = False
