@@ -16,24 +16,24 @@ from uac_desktop.vpngate.softether import (
 class WindowsSoftEtherControllerTests(TestCase):
     def test_vpngate_hosts_are_validated(self):
         self.assertEqual(
-            "198.51.100.10",
-            WindowsSoftEtherController.validate_host("198.51.100.10"),
+            "1.2.3.4",
+            WindowsSoftEtherController.validate_host("1.2.3.4"),
         )
         self.assertEqual(
             "vpn.example.net",
             WindowsSoftEtherController.validate_host("vpn.example.net"),
         )
-        for invalid in ("", "localhost", "127.0.0.1", "bad host", "example..net", "-bad.net"):
+        for invalid in ("", "localhost", "127.0.0.1", "192.168.1.1", "203.0.113.10", "bad host", "example..net", "-bad.net"):
             with self.subTest(host=invalid):
                 with self.assertRaises(SoftEtherError):
                     WindowsSoftEtherController.validate_host(invalid)
 
     def test_account_create_uses_native_vpngate_endpoint(self):
-        args = WindowsSoftEtherController.account_create_arguments("198.51.100.10")
+        args = WindowsSoftEtherController.account_create_arguments("1.2.3.4")
 
         self.assertEqual("AccountCreate", args[0])
         self.assertEqual("TartarusFreeGate", args[1])
-        self.assertIn(f"/SERVER:198.51.100.10:{SOFTETHER_PORT}", args)
+        self.assertIn(f"/SERVER:1.2.3.4:{SOFTETHER_PORT}", args)
         self.assertIn(f"/HUB:{SOFTETHER_HUB}", args)
         self.assertIn(f"/USERNAME:{SOFTETHER_USERNAME}", args)
         self.assertIn(f"/NICNAME:{SOFTETHER_NIC}", args)
