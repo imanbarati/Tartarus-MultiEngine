@@ -82,7 +82,7 @@ jobs:
 
       - name: Validate FreeGate overlay Python syntax
         run: |
-          python -m py_compile scripts/apply-windows-freegate.py windows/freegate/__init__.py windows/freegate/controller.py windows/freegate/ui.py windows/freegate/test_controller.py
+          python -m py_compile scripts/apply-windows-freegate.py windows/freegate/__init__.py windows/freegate/controller.py windows/freegate/softether.py windows/freegate/ui.py windows/freegate/test_controller.py windows/freegate/test_softether.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build portable and installer packages
