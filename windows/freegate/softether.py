@@ -13,7 +13,7 @@ import requests
 
 SOFTETHER_GUIDE_URL = "https://www.vpngate.net/en/howto_softether.aspx"
 SOFTETHER_ACCOUNT = "TartarusFreeGate"
-SOFTETHER_NIC = "Tartarus_FreeGate"
+SOFTETHER_NIC = "TartarusFreeGate"
 SOFTETHER_HUB = "vpngate"
 SOFTETHER_USERNAME = "vpn"
 SOFTETHER_PASSWORD = "vpn"
@@ -68,7 +68,7 @@ class WindowsSoftEtherController:
         if "disconnected" in normalized or "disconnecting" in normalized:
             return False
         return bool(
-            re.search(r"(?:connection\s+)?status\s*[:|=]\s*connected\b", normalized)
+            re.search(r"(?:connection\s+)?status\s*[:|=]\s*(?:1\s*\()?connected\b", normalized)
             or re.search(r"\bconnection\s+is\s+connected\b", normalized)
         )
 
@@ -192,20 +192,26 @@ class WindowsSoftEtherController:
         if SOFTETHER_NIC.lower() not in output.lower():
             raise SoftEtherError("SoftEther did not register the Tartarus virtual network adapter.")
 
+    @staticmethod
+    def account_create_arguments(host: str) -> tuple[str, ...]:
+        """Build the documented vpncmd AccountCreate arguments."""
+        safe_host = WindowsSoftEtherController.validate_host(host)
+        return (
+            "AccountCreate",
+            SOFTETHER_ACCOUNT,
+            f"/SERVER:{safe_host}:{SOFTETHER_PORT}",
+            f"/HUB:{SOFTETHER_HUB}",
+            f"/USERNAME:{SOFTETHER_USERNAME}",
+            f"/NICNAME:{SOFTETHER_NIC}",
+        )
+
     def _prepare_account(self, host: str) -> None:
         name = SOFTETHER_ACCOUNT
         # Reuse a single named account. Disconnect/delete are idempotent for
         # this client-owned profile; no other user's VPN accounts are touched.
         self._run("AccountDisconnect", name, check=False)
         self._run("AccountDelete", name, check=False)
-        self._run(
-            "AccountCreate",
-            name,
-            f"/SERVER:{host}:{SOFTETHER_PORT}",
-            f"/HUB:{SOFTETHER_HUB}",
-            f"/USERNAME:{SOFTETHER_USERNAME}",
-            f"/NICNAME:{SOFTETHER_NIC}",
-        )
+        self._run(*self.account_create_arguments(host))
         self._run(
             "AccountPasswordSet",
             name,
