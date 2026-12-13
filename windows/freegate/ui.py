@@ -357,6 +357,7 @@ class FreeGatePage(QWidget):
         self.disconnect_button.setEnabled(not self._busy and self.active)
 
     def shutdown(self):
+        self.softether.cancel_connect()
         worker = self._worker
         if worker is not None and worker.isRunning():
             worker.wait(60000)
